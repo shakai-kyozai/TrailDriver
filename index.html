@@ -521,6 +521,8 @@ const ENGB={k:.6,from:.3},DOWNHILL={k:1},/* 下り坂：坂を下る力を k 倍
 const PARTFX={k:4,near:.9,flash:.6},CARGOFADE={wait:3,fade:1.2}/* 落ちた荷物：wait 秒たつと fade 秒かけて消える */,GRIME={mud:.35,splash:.06,dust:.012,wash:.5,rain:.03};
 const DMG={rough:2.4,jolt:.0016,hit:2.6,k:.045,stone:1.6,scrape:.012,wheel:4.2,drv:.022,slip:.0004,heat:.12,cool:.07,eng:.05,cap:.1,fix:.34};
 /* dark＝道のあたりの暗さ、bg＝遠くの景色の暗さ（0〜1。大きいほど暗い）、above＝道から何 m 上までを暗くするか */
+/* ヘッドライト：rays＝光線の数（多いほどなめらかだが重い）、up・down＝光の上と下の広がり（ラジアン）、air＝空中の光の明るさ、rainAir＝雨や雪のときの空中の光、pool＝地面の照らされた所の明るさ */
+const HLIGHT={rays:22,up:.07,down:.24,air:.12,rainAir:.22,pool:.1,block:1.2,near:6};/* block＝前の地面がライトより何 m 高いと光をさえぎるか、near＝車の前の何 m までは光をさえぎらないか */
 const NIGHT={dark:.965,bg:.3,above:3.5,light:26,lampEvery:28,lampR:9};
 /* TERRAIN：道の起伏と障害物。hill＝丘の高さ（m、路面ごと）、hillLen＝丘の長さ（m）、rocks＝岩が落ちている間かく（m）、log＝倒木の間かく（m）
  WATER：川。settle＝濁りが沈む速さ、stir＝車輪が川底の泥をかき回す強さ、drag＝水の重さ（速さ1 m/秒あたり、重力の何倍か）、flood＝大雨の日に岸より何 m 上まで水がわき出すか、floodMud＝大雨の日に川の前後何 m を泥だらけにするか、src＝わき出す水の量、cap＝あふれる水の量の上限（m²）、soak＝あふれた水のうすい所が地面にしみこむ速さ（m/秒）、range＝水が流れる広さ（川の前後何 m か） */
@@ -599,7 +601,7 @@ const LTYPE={
   myFFB:{len:6.4,h:2.8,v:3.6,car:1,solid:1,img:['myffb'],name:'油やしの実を運ぶトラック'},
   myTanker:{len:8.6,h:3,v:4.5,car:1,solid:1,img:['tanker'],name:'パーム油を運ぶタンクローリー'},
   myBike:{len:1.8,h:1.6,v:5,soft:1,like:'scooter',name:'オートバイ'},
-  myOn:{len:6,h:2.8,v:-7,car:1,solid:1,pick:['myFFB','cnCar','myFFB','gJeep'],name:'向かってくる車'},
+  myOn:{len:6,h:2.8,v:-7,car:1,solid:1,pick:['myFFB','cnCar','myFFB','myTanker'],name:'向かってくる車'},
   npJeep:{len:4.8,h:2.4,v:4,car:1,solid:1,img:['npjeep'],name:'乗り合いのジープ'},
   npBus:{len:9.5,h:3.2,v:3.2,car:1,solid:1,img:['npbus','minibus'],name:'山道の乗り合いバス'},
   npTruck:{len:8.5,h:3.4,v:3,car:1,solid:1,img:['nptruck','deco'],name:'荷物を運ぶトラック'},
@@ -2056,12 +2058,23 @@ function draw(){const s=DPR;g.setTransform(s,0,0,s,0,0);let S=G?bgAt(G.cam.x):ST
     for(const b of BL)for(const [u0,v0,u1,v1] of WIN[b.k]||[])glow(b.x+(u0+u1)/2*b.w,b.y+(v0+v1)/2*b.h,ppm*3.2,.55);
     glow(SX(cx),SY(cy),ppm*2.6,.5);for(const lx of G.T.lamps){if(Math.abs(lx-G.cam.x)>W/ppm)continue;glow(SX(lx+.6),SY(heightAt(G.T,lx).y+3.5),ppm*NIGHT.lampR,.93)}
     const hp=hlPos(C),hl=spW(hp[0],hp[1]),hx=SX(hl.x),hy=SY(hl.y),RR=NIGHT.light*ppm,an=ch.angle+.05;
-    if(G.lights){const gr=l.createRadialGradient(hx,hy,0,hx,hy,RR);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.65,'rgba(0,0,0,.8)');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.beginPath();l.moveTo(hx,hy);l.arc(hx,hy,RR,an-.1,an+.3);l.closePath();l.fill()}
-    const NL=[];for(const o of G.lo){const L=LTYPE[o.t];if(!L.car||!o.img)continue;const X=SX(o.x);if(X<-RR||X>W+RR)continue;const d=o.dir||1,P=NPCSPR[o.img],hm=o.len/P.asp,fx=o.x+d*o.len/2,hp=heightAt(G.T,fx),lz=(o.lz-G.lz)*ppm*.45;NL.push({hx:SX(fx),hy:SY(hp.y+hm*.3)+lz,tx:SX(o.x-d*o.len/2),ty:SY(heightAt(G.T,o.x-d*o.len/2).y+hm*.3)+lz,a:(d>0?0:Math.PI)-Math.atan(hp.slope||0)*d+.05*d})}
-    for(const n of NL){const gr=l.createRadialGradient(n.hx,n.hy,0,n.hx,n.hy,RR*.8);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.6,'rgba(0,0,0,.7)');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.beginPath();l.moveTo(n.hx,n.hy);l.arc(n.hx,n.hy,RR*.8,n.a-.18,n.a+.18);l.closePath();l.fill()}/* 道を行き来する車も、夜はライトをつける */
+    /* ヘッドライトの光：光線を何本も出して、地面（坂や丘）に当たった所で止める。光は遠いほど弱く、ふちはぼかす。地面に当たった所は明るい（HLIGHT で数値を変える） */
+    const gyA=[];for(let X=-8;X<=W+8;X+=4)gyA.push(SY(heightAt(G.T,G.cam.x+(X-W/2)/ppm).y));const gyS=X=>{const f=(X+8)/4,j=Math.max(0,Math.min(gyA.length-2,Math.floor(f)));return gyA[j]+(gyA[j+1]-gyA[j])*(f-j)};
+    const beam=(x,y,a0,a1,R,zo)=>{const pts=[[x,y]],hits=[],n=HLIGHT.rays;for(let r=0;r<=n;r++){const a=a0+(a1-a0)*r/n,dx=Math.cos(a),dy=Math.sin(a);let t=ppm*.3,ex=x+dx*R,ey=y+dy*R,hit=0;for(;t<R;t+=ppm*.35){const X=x+dx*t,Y=y+dy*t;const gy=gyS(X)+zo;if(t>ppm*HLIGHT.near&&Y>gy+ppm*.05&&gy<y-ppm*HLIGHT.block){ex=X;ey=Y;hit=1;break}/* 前の登り坂や丘には光がさえぎられる（下り坂や手前の地面には、光がとどく） */}pts.push([ex,ey]);if(hit)hits.push([ex,ey,t/R])}return {pts,hits}};
+    const fillBeam=(q,b,x,y,R,stops)=>{const gr=q.createRadialGradient(x,y,0,x,y,R);for(const [o,c] of stops)gr.addColorStop(o,c);q.fillStyle=gr;q.beginPath();b.pts.forEach(([X,Y],i)=>i?q.lineTo(X,Y):q.moveTo(X,Y));q.closePath();q.fill()};
+    const LB=[];/* 光の形（あとで色をつけるときにも使う） */
+    if(G.lights){const wide=beam(hx,hy,an-HLIGHT.up-.1,an+HLIGHT.down+.08,RR*.75,0),core=beam(hx,hy,an-HLIGHT.up,an+HLIGHT.down,RR,0);LB.push({x:hx,y:hy,R:RR,wide,core,k:1});}
+    const NL=[];for(const o of G.lo){const L=LTYPE[o.t];if(!L.car||!o.img)continue;const X=SX(o.x);if(X<-RR||X>W+RR)continue;const d=o.dir||1,P=NPCSPR[o.img],hm=o.len/P.asp,fx=o.x+d*o.len/2,hp=heightAt(G.T,fx),lz=(o.lz-G.lz)*ppm*.45;NL.push({zo:lz,hx:SX(fx),hy:SY(hp.y+hm*.3)+lz,tx:SX(o.x-d*o.len/2),ty:SY(heightAt(G.T,o.x-d*o.len/2).y+hm*.3)+lz,a:(d>0?0:Math.PI)-Math.atan(hp.slope||0)*d+.05*d})}
+    for(const n of NL){const R=RR*.8,wide=beam(n.hx,n.hy,n.a-(HLIGHT.up+.1)*(n.a>1?-1:1),n.a+(HLIGHT.down+.08)*(n.a>1?-1:1),R*.75,n.zo),core=beam(n.hx,n.hy,n.a-HLIGHT.up*(n.a>1?-1:1),n.a+HLIGHT.down*(n.a>1?-1:1),R,n.zo);LB.push({x:n.hx,y:n.hy,R,wide,core,k:.85,tx:n.tx,ty:n.ty})}/* 道を行き来する車も、同じ光をつける */
+    l.filter=`blur(${Math.max(1,Math.round(ppm*k*.35))}px)`;for(const b of LB){fillBeam(l,b.wide,b.x,b.y,b.R*.75,[[0,'rgba(0,0,0,.75)'],[.5,'rgba(0,0,0,.45)'],[1,'rgba(0,0,0,0)']]);fillBeam(l,b.core,b.x,b.y,b.R,[[0,'rgba(0,0,0,1)'],[.35,'rgba(0,0,0,.95)'],[.7,'rgba(0,0,0,.55)'],[1,'rgba(0,0,0,0)']]);for(const [X,Y,d] of b.core.hits)glow(X,Y-ppm*.2,ppm*(1.6-d*.8),.35*(1-d))}l.filter='none';
     l.globalCompositeOperation='source-over';g.drawImage(LC,0,0,W,H);
-    g.save();g.globalCompositeOperation='lighter';if(G.lights){const gr=g.createRadialGradient(hx,hy,0,hx,hy,RR);gr.addColorStop(0,'rgba(255,230,160,.22)');gr.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=gr;g.beginPath();g.moveTo(hx,hy);g.arc(hx,hy,RR,an-.1,an+.3);g.closePath();g.fill()}
-      for(const n of NL){const gr=g.createRadialGradient(n.hx,n.hy,0,n.hx,n.hy,RR*.8);gr.addColorStop(0,'rgba(255,230,160,.2)');gr.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=gr;g.beginPath();g.moveTo(n.hx,n.hy);g.arc(n.hx,n.hy,RR*.8,n.a-.18,n.a+.18);g.closePath();g.fill();const tg=g.createRadialGradient(n.tx,n.ty,0,n.tx,n.ty,ppm*.5);tg.addColorStop(0,'rgba(255,60,40,.8)');tg.addColorStop(1,'rgba(255,60,40,0)');g.fillStyle=tg;g.fillRect(n.tx-ppm*.5,n.ty-ppm*.5,ppm,ppm)}
+    g.save();g.globalCompositeOperation='lighter';{const rb=G.rain||G.squall||G.snowfall?HLIGHT.rainAir:HLIGHT.air;/* 雨や雪の夜は、空中の光の筋がよく見える */
+      for(const b of LB){fillBeam(g,b.core,b.x,b.y,b.R,[[0,`rgba(255,240,205,${rb*b.k})`],[.5,`rgba(255,232,185,${rb*.45*b.k})`],[1,'rgba(255,230,170,0)']]);
+        for(const [X,Y,d] of b.core.hits){const r=ppm*(1.3-d*.6),gr=g.createRadialGradient(X,Y-ppm*.15,0,X,Y-ppm*.15,r);gr.addColorStop(0,`rgba(255,236,190,${HLIGHT.pool*(1-d)*b.k*8/Math.max(8,b.core.hits.length)})`);gr.addColorStop(1,'rgba(255,236,190,0)');g.fillStyle=gr;g.fillRect(X-r,Y-ppm*.15-r,r*2,r*2)}/* 地面の照らされた所 */
+        const fl=(r,c)=>{const gr=g.createRadialGradient(b.x,b.y,0,b.x,b.y,r);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(255,240,210,0)');g.fillStyle=gr;g.fillRect(b.x-r,b.y-r,r*2,r*2)};fl(ppm*.22*b.k,'rgba(255,255,245,.9)');fl(ppm*.8*b.k,'rgba(255,236,200,.18)');
+        g.save();g.translate(b.x,b.y);g.scale(1,.06);fl(ppm*1.8*b.k,'rgba(255,240,220,.25)');g.restore()/* レンズの光（まぶしさ） */}
+      if(G.lights){const tp=spW(.05,hlPos(C)[1]),tx=SX(tp.x),ty=SY(tp.y),br=keys.ArrowLeft||keys.KeyA||touchB,r=ppm*(br?.9:.5),tg=g.createRadialGradient(tx,ty,0,tx,ty,r);tg.addColorStop(0,`rgba(255,50,35,${br?.95:.7})`);tg.addColorStop(1,'rgba(255,50,35,0)');g.fillStyle=tg;g.fillRect(tx-r,ty-r,r*2,r*2)}/* 自分の車の尾灯（ブレーキで明るく） */}
+      for(const n of NL){const tg=g.createRadialGradient(n.tx,n.ty,0,n.tx,n.ty,ppm*.5);tg.addColorStop(0,'rgba(255,60,40,.8)');tg.addColorStop(1,'rgba(255,60,40,0)');g.fillStyle=tg;g.fillRect(n.tx-ppm*.5,n.ty-ppm*.5,ppm,ppm)}
       for(const lx of G.T.lamps){if(Math.abs(lx-G.cam.x)>W/ppm)continue;const sx=SX(lx+1.1),sy=SY(heightAt(G.T,lx).y+.8+5.3),gr=g.createRadialGradient(sx,sy,0,sx,sy,ppm*1.2);gr.addColorStop(0,'rgba(255,225,150,.8)');gr.addColorStop(1,'rgba(255,225,150,0)');g.fillStyle=gr;g.fillRect(sx-ppm*1.2,sy-ppm*1.2,ppm*2.4,ppm*2.4)}
       if(BL.length){/* 窓の明かり：別の画面にかき、車の形の所をけしてから重ねる（明かりが車の後ろに見える） */const cw=g.canvas.width,chh=g.canvas.height;if(WLC.width!==cw||WLC.height!==chh){WLC.width=cw;WLC.height=chh}const q=WLX;q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,cw,chh);q.setTransform(s,0,0,s,0,0);
         for(const b of BL)for(const [u0,v0,u1,v1] of WIN[b.k]||[]){const x=b.x+u0*b.w,y=b.y+v0*b.h,w=(u1-u0)*b.w,h=(v1-v0)*b.h;q.fillStyle='rgba(255,190,100,.9)';q.fillRect(x,y,w,h);const gr=q.createRadialGradient(x+w/2,y+h/2,0,x+w/2,y+h/2,ppm*1.6);gr.addColorStop(0,'rgba(255,190,110,.45)');gr.addColorStop(1,'rgba(255,190,110,0)');q.fillStyle=gr;q.fillRect(x+w/2-ppm*1.6,y+h/2-ppm*1.6,ppm*3.2,ppm*3.2)}
