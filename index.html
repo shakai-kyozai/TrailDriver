@@ -458,6 +458,7 @@ ST_EHIME.cars=ST_KENYA.cars;ST_CHINA.cars=ST_KENYA.cars;ST_INDIA.cars=ST_KENYA.c
 ST_EHIME.bgImg={far:'bg_jfar',mid:{port:'bg_bay',terrace:'bg_bay',forest:'bg_jforest'}};
 ST_CHINA.bgImg={far:'bg_cnfar',mid:{cn_farm:'bg_cnfarm',cn_city:'bg_cncity',cn_ind:'bg_cnind',cn_port:'bg_cnport'}};
 ST_INDIA.bgImg={far:'bg_infar',mid:{in_tea:'bg_intea',in_town:'bg_intown',in_river:'bg_inriver',in_forest:'bg_inforest'}};
+ST_MALAYSIA.bgImg={far:'bg_myfar',mid:{my_kampung:'bg_mykamp',my_rain:'bg_myrain',my_mill:'bg_mymill',my_palm:'bg_mypalm'}};
 ST_NEPAL.nightImg=false;/* 夜の背景の絵がないステージ */
 ST_NEPAL.bgImg={far:'bg_npfar',mid:{np_terrace:'bg_npterr',np_gorge:'bg_npgorge',np_high:'bg_nphigh'}};
 ST_KENYA.bgImg={far:'bg_far',mid:{savanna:'bg_savanna',poles:'bg_savanna',cliff:'bg_cliff',river:'bg_river',highland:'bg_tea'}};
@@ -670,6 +671,8 @@ function buildTrack(routeId){const S=STAGE,kh=S.scale.h,kv=S.scale.v,base=1850,p
     if(f.type==='tunnel')featTun.push({x0,x1,limit:f.limit});/* 山をぬけるトンネル（limit＝高さ制限 m） */
     if(GIMT.includes(f.type))featGim.push({...f,x0,x1});
     if(f.type==='snow'||f.type==='ice'){for(const q of fine)if(q.x>x0&&q.x<x1&&!q.river)q.surf=f.type;featAnc.push(x0+(x1-x0)*.55,x1+6)}}
+  /* 夜は市場の店が出ないので、市場の所は工事の片側交互通行（車線規制）にする。夕方に出発した日は、暗くなってから通る市場（道の (dusk.from＋dusk.to)/2 より先）も同じ */
+  {const rid=PICK.radio&&PICK.radio.id;for(const f of featGim)if(f.type==='market'&&(rid==='night'||(rid==='dusk'&&f.x0/lenX>(GIM.dusk.from+GIM.dusk.to)/2)))f.type='works'}
   gimShape(fine,places,featGim,featAnc);
   /* 雪線：標高 snowLine m より上の土・砂利の道は雪になる。大雪の日は SNOWDROP m 低くなる。雪の下り坂は凍っている */
   if(S.snowLine){const sl=S.snowLine-(PICK.radio&&PICK.radio.id==='snow'?600:0);for(let i=1;i<fine.length;i++){const q=fine[i];if(q.elev>sl&&['gravel','dirt','rough'].includes(q.surf)&&!q.river&&!q.step){const sp=(q.y-fine[i-1].y)/((q.x-fine[i-1].x)||1);q.surf=sp<-.06?'ice':'snow'}}}
