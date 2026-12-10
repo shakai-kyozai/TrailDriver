@@ -1,0 +1,378 @@
+{
+  "mapId": "stage_01_alpine_pass",
+  "theme": "snow_mountain",
+  "gravity": 9.8,
+  "chunks": [
+    {
+      "id": "chunk_01",
+      "archetype": "intro_flat",
+      "startX": 0,
+      "endX": 825,
+      "segments": [
+        {
+          "points": [
+            [
+              0,
+              300
+            ],
+            [
+              413,
+              297
+            ],
+            [
+              825,
+              290
+            ]
+          ],
+          "surface": "asphalt",
+          "physics": {
+            "friction": 0.9,
+            "sinkDepth": 0,
+            "drag": 0
+          }
+        }
+      ],
+      "gimmicks": [],
+      "interactables": [
+        {
+          "type": "fuel_station",
+          "x": 206,
+          "y": 299
+        }
+      ]
+    },
+    {
+      "id": "chunk_02",
+      "archetype": "mud_pit_with_bypass",
+      "startX": 825,
+      "endX": 2048,
+      "segments": [
+        {
+          "points": [
+            [
+              825,
+              290
+            ],
+            [
+              1033,
+              363
+            ],
+            [
+              1644,
+              360
+            ],
+            [
+              2048,
+              287
+            ]
+          ],
+          "surface": "deep_mud",
+          "physics": {
+            "friction": 0.35,
+            "sinkDepth": 25,
+            "drag": 0.65
+          }
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "high_road_02",
+          "entryX": 874,
+          "exitX": 1999,
+          "segments": [
+            {
+              "points": [
+                [
+                  874,
+                  307
+                ],
+                [
+                  1131,
+                  195
+                ],
+                [
+                  1742,
+                  194
+                ],
+                [
+                  1999,
+                  296
+                ]
+              ],
+              "surface": "rocky",
+              "physics": {
+                "friction": 0.75,
+                "sinkDepth": 0,
+                "drag": 0.1
+              }
+            }
+          ]
+        }
+      ],
+      "gimmicks": [
+        {
+          "type": "winch_anchor",
+          "x": 1375,
+          "y": 273,
+          "radius": 250
+        },
+        {
+          "type": "winch_anchor",
+          "x": 945,
+          "y": 192,
+          "radius": 250,
+          "auto": true,
+          "reason": "deep_mud"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 1145,
+          "y": 222,
+          "radius": 250,
+          "auto": true,
+          "reason": "deep_mud"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 1545,
+          "y": 220,
+          "radius": 250,
+          "auto": true,
+          "reason": "deep_mud"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 1745,
+          "y": 202,
+          "radius": 250,
+          "auto": true,
+          "reason": "deep_mud"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 1945,
+          "y": 166,
+          "radius": 250,
+          "auto": true,
+          "reason": "deep_mud"
+        }
+      ],
+      "interactables": []
+    },
+    {
+      "id": "chunk_03",
+      "archetype": "rock_crawl",
+      "startX": 2048,
+      "endX": 2976,
+      "segments": [
+        {
+          "points": [
+            [
+              2048,
+              287
+            ],
+            [
+              2176,
+              287
+            ],
+            [
+              2245,
+              249
+            ],
+            [
+              2408,
+              249
+            ],
+            [
+              2455,
+              211
+            ],
+            [
+              2640,
+              211
+            ],
+            [
+              2702,
+              173
+            ],
+            [
+              2872,
+              173
+            ],
+            [
+              2916,
+              135
+            ],
+            [
+              2976,
+              135
+            ]
+          ],
+          "surface": "rocky",
+          "physics": {
+            "friction": 0.75,
+            "sinkDepth": 0,
+            "drag": 0.1
+          }
+        }
+      ],
+      "gimmicks": [
+        {
+          "type": "boulder",
+          "x": 2118,
+          "radius": 18
+        },
+        {
+          "type": "boulder",
+          "x": 2350,
+          "radius": 19
+        },
+        {
+          "type": "boulder",
+          "x": 2582,
+          "radius": 17
+        },
+        {
+          "type": "boulder",
+          "x": 2814,
+          "radius": 16
+        },
+        {
+          "type": "winch_anchor",
+          "x": 2145,
+          "y": 147,
+          "radius": 250,
+          "auto": true,
+          "reason": "deep_mud"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 2528,
+          "y": 71,
+          "radius": 250,
+          "auto": true,
+          "reason": "slope 39.0°"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 2760,
+          "y": 33,
+          "radius": 250,
+          "auto": true,
+          "reason": "slope 31.5°"
+        }
+      ],
+      "interactables": []
+    },
+    {
+      "id": "chunk_04",
+      "archetype": "gorge_crossing",
+      "startX": 2976,
+      "endX": 3955,
+      "segments": [
+        {
+          "points": [
+            [
+              2976,
+              135
+            ],
+            [
+              3181,
+              129
+            ],
+            [
+              3201,
+              394
+            ],
+            [
+              3742,
+              394
+            ],
+            [
+              3762,
+              113
+            ],
+            [
+              3955,
+              107
+            ]
+          ],
+          "surface": "ice",
+          "physics": {
+            "friction": 0.15,
+            "sinkDepth": 0,
+            "drag": 0.02
+          }
+        }
+      ],
+      "gimmicks": [
+        {
+          "type": "seesaw_bridge",
+          "pivotX": 3471,
+          "pivotY": 121,
+          "length": 582,
+          "maxAngle": 25
+        },
+        {
+          "type": "winch_anchor",
+          "x": 2992,
+          "y": -5,
+          "radius": 250,
+          "auto": true,
+          "reason": "slope 40.8°"
+        },
+        {
+          "type": "winch_anchor",
+          "x": 3862,
+          "y": -30,
+          "radius": 461,
+          "auto": true,
+          "reason": "slope 85.9°"
+        }
+      ],
+      "interactables": []
+    },
+    {
+      "id": "chunk_05",
+      "archetype": "final_climb",
+      "startX": 3955,
+      "endX": 4873,
+      "segments": [
+        {
+          "points": [
+            [
+              3955,
+              107
+            ],
+            [
+              4368,
+              65
+            ],
+            [
+              4524,
+              -18
+            ],
+            [
+              4873,
+              -60
+            ]
+          ],
+          "surface": "snow",
+          "physics": {
+            "friction": 0.45,
+            "sinkDepth": 8,
+            "drag": 0.2
+          }
+        }
+      ],
+      "gimmicks": [],
+      "interactables": [
+        {
+          "type": "goal",
+          "x": 4813,
+          "y": -53
+        }
+      ]
+    }
+  ]
+}
