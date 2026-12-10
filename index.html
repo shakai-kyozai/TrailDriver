@@ -327,7 +327,8 @@ const ST_INDIA={id:'as-india',area:'アジア州',stars:2,name:'インド・ア�
  bg:{sky:['#a9c4d8','#e8e2cc'],far:'#94a6a8',mid:'#5f9a3c',midType:'in_tea',ground:'lp_drygrass_kenya'},
  zones:[{at:'茶園の工場',dx:-300,bg:{sky:['#a9c4d8','#e8e2cc'],far:'#94a6a8',mid:'#5f9a3c',midType:'in_tea'}},
   {at:'@fork',dx:30,bg:'route'},{at:'@merge',dx:20,bg:{sky:['#a9c4d8','#e8e2cc'],far:'#94a6a8',mid:'#5f9a3c',midType:'in_tea'}},
-  {at:'川沿いの町の駅',dx:-120,bg:{sky:['#a9c4d8','#e8e2cc'],far:'#94a6a8',mid:'#9a8a6a',midType:'in_town'}}]};
+  {at:'渡し船のりば',dx:-15,bg:{sky:['#a9c4d8','#e8e2cc'],far:'#94a6a8',mid:'#a89a74',midType:'in_river'}},/* 渡し船の前後は、ブラマプトラ川の景色 */
+  {at:'川沿いの町の駅',dx:-60,bg:{sky:['#a9c4d8','#e8e2cc'],far:'#94a6a8',mid:'#9a8a6a',midType:'in_town'}}]};
 
 /* ---------- アジア州 ★★：マレーシア・油やしの農園（カリマンタン島・サバ州） ----------
  難しさ：ぬかるむ赤土の道、スコール（とちゅうで急に雨）、重い荷物、熱帯林のふちの急な道 */
@@ -456,6 +457,7 @@ ST_EHIME.cars=ST_KENYA.cars;ST_CHINA.cars=ST_KENYA.cars;ST_INDIA.cars=ST_KENYA.c
 /* 背景の絵（ないステージは、プログラムでかく） */
 ST_EHIME.bgImg={far:'bg_jfar',mid:{port:'bg_bay',terrace:'bg_bay',forest:'bg_jforest'}};
 ST_CHINA.bgImg={far:'bg_cnfar',mid:{cn_farm:'bg_cnfarm',cn_city:'bg_cncity',cn_ind:'bg_cnind',cn_port:'bg_cnport'}};
+ST_INDIA.bgImg={far:'bg_infar',mid:{in_tea:'bg_intea',in_town:'bg_intown',in_river:'bg_inriver',in_forest:'bg_inforest'}};
 ST_NEPAL.nightImg=false;/* 夜の背景の絵がないステージ */
 ST_NEPAL.bgImg={far:'bg_npfar',mid:{np_terrace:'bg_npterr',np_gorge:'bg_npgorge',np_high:'bg_nphigh'}};
 ST_KENYA.bgImg={far:'bg_far',mid:{savanna:'bg_savanna',poles:'bg_savanna',cliff:'bg_cliff',river:'bg_river',highland:'bg_tea'}};
