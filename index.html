@@ -532,7 +532,7 @@ const ST_FRANCE={id:'eu-france',area:'ヨーロッパ州',stars:2,name:'フラ�
  scale:{h:22,v:.3,hBefore:22,hAfter:22},
  before:[[0,180,'gravel','小麦農家の倉庫'],[1.6,196,'dirt'],[3.2,210,'gravel','ひまわり畑'],[4.6,190,'asphalt'],[5.8,170,'asphalt','運河への分かれ道']],
  fork:{name:'運河への分かれ道',routes:[
-  {id:'route',lit:true,h:22,name:'国道（丘の下のトンネル）',desc:'町へ向かう広い国道です。丘の下を古いトンネルでぬけます。トンネルは高さ 3.5 m までなので、背の高い荷物は通れません。',bg:{sky:['#a8c4dc','#ece8d8'],far:'#9aa8b0',mid:'#8aa05a',midType:'fr_wheat'},pts:[[0,170,'asphalt'],[1.6,190,'asphalt'],[3,230,'asphalt'],[4.4,200,'asphalt'],[5.8,160,'asphalt']]},
+  {id:'route',lit:true,h:22,name:'国道（丘の下のトンネル）',desc:'町へ向かう広い国道です。丘の下を古いトンネルでぬけます。トンネルは高さ 3.5 m までです。背の高い車は、トンネルの手前で奥の迂回路（山を回る旧道）へ入ります。',bg:{sky:['#a8c4dc','#ece8d8'],far:'#9aa8b0',mid:'#8aa05a',midType:'fr_wheat'},pts:[[0,170,'asphalt'],[1.6,190,'asphalt'],[3,230,'asphalt'],[4.4,200,'asphalt'],[5.8,160,'asphalt']]},
   {id:'canal',h:20,name:'運河沿いの農道',desc:'ミディ運河に沿った農道です。高さの制限はありませんが、雨のあとは土の道がぬかるみ、収穫の時期にはトラクターがゆっくり走っています。',bg:{sky:['#a8c4dc','#ece8d8'],far:'#9aa8b0',mid:'#6f9a4a',midType:'fr_canal'},pts:[[0,170,'gravel'],[1.4,166,'dirt'],[3,162,'dirt'],[4.6,160,'gravel'],[5.8,160,'asphalt']]}]},
  after:[[0,160,'asphalt'],[1.6,150,'asphalt','航空機の組み立て工場'],[2.6,146,'asphalt','トゥールーズの町']],
  holes:true,hillK:.5,traffic:.9,oncoming:'euOn',dmgK:1,
@@ -546,7 +546,7 @@ const ST_FRANCE={id:'eu-france',area:'ヨーロッパ州',stars:2,name:'フラ�
  course:[
   {sec:'before',at:.3,type:'mud',len:12,depth:.6},
   {sec:'before',at:.72,type:'crest',h:1.4,len:14},
-  {sec:'route',at:.45,type:'tunnel',len:70,limit:3.5},/* limit＝トンネルの高さ制限（m） */
+  {sec:'route',at:.45,type:'tunnel',len:70,limit:3.5,bypass:'山を回る旧道'},/* limit＝トンネルの高さ制限（m）。bypass＝背の高い車が通る迂回路の名前（トンネルの手前で、奥の車線から分かれる） */
   {sec:'route',at:.8,type:'works',len:40},
   {sec:'canal',at:.3,type:'mud',len:14,depth:.75},
   {sec:'canal',at:.62,type:'mud',len:12,depth:.7},
@@ -572,7 +572,7 @@ const ST_FRANCE={id:'eu-france',area:'ヨーロッパ州',stars:2,name:'フラ�
  jobs:[
   {id:'wheat',pack:'sack',name:'小麦の袋',to:'トゥールーズの町',kg:50,price:28,spoil:0,fragile:.3,limit:0,why:'農家で収穫した小麦を、町の製粉工場へ運びます。粉にしてパンやパスタの原料にします。重いですが、こわれにくい荷物です。',color:'#e6d29a',mark:'#a27c3a'},
   {id:'grain',pack:'sack',collect:1,name:'収穫した小麦',to:'トゥールーズの町',kg:50,price:36,spoil:0,fragile:.3,limit:0,why:'畑の集荷台で、収穫したばかりの小麦の袋を積み、町の製粉工場へ運びます。',color:'#e6d29a',mark:'#a27c3a'},
-  {id:'wing',pack:'container',maxN:1,name:'航空機の部品（大きな木箱）',to:'航空機の組み立て工場',kg:2500,price:420,spoil:0,fragile:0,limit:360,why:'港に着いた航空機の部品を、組み立て工場へ運びます。背が高いので、高さ 3.5 m のトンネルは通れません。荷台を付けかえられるトラックで運びます。',color:'#e8ecef',mark:'#2f6fb0'}],
+  {id:'wing',pack:'container',maxN:1,name:'航空機の部品（大きな木箱）',to:'航空機の組み立て工場',kg:2500,price:420,spoil:0,fragile:0,limit:360,why:'港に着いた航空機の部品を、組み立て工場へ運びます。背が高いので、高さ 3.5 m のトンネルは通れません。国道では、トンネルの手前で迂回路へ入ります。荷台を付けかえられるトラックで運びます。',color:'#e8ecef',mark:'#2f6fb0'}],
  cars:null,defaultCar:'lpick',
  radio:[{id:'sun',text:'よく晴れた夏の日です。小麦の収穫が始まっています。'},{id:'rain',text:'雨の日です。農道の土がぬかるんでいます。'},{id:'sun',text:'晴れた日です。ひまわりの花がさいています。'},{id:'night',text:'夜に出発します。農道には街灯がありません。'},{id:'dusk',text:'夕方に出発します。とちゅうで日がしずみ、暗くなります。'}],
  skin:['#f2d3b1','#f0c8a8','#e8c49c','#c8956a','#7a4e30'],houses:'eu',
@@ -695,8 +695,124 @@ const ST_NORWAY={id:'eu-norway',area:'ヨーロッパ州',stars:3,name:'ノル�
   {at:'@fork',dx:30,bg:'route'},
   {at:'サーモンの養殖場',dx:-60,bg:{sky:['#9cb8d4','#e4eaf0'],far:'#8e9cac',mid:'#5a7a5a',midType:'no_fjord'}}]};
 
-ST_GERMANY.cars=ST_KENYA.cars;ST_FRANCE.cars=ST_KENYA.cars;ST_SPAIN.cars=ST_KENYA.cars;ST_NORWAY.cars=ST_KENYA.cars;/* ヨーロッパ州の車は、いまはケニアと同じ（ヨーロッパの車の絵ができたら足す） */
-const STAGES=[ST_EHIME,ST_CHINA,ST_INDIA,ST_MALAYSIA,ST_NEPAL,ST_GERMANY,ST_FRANCE,ST_SPAIN,ST_NORWAY,ST_KENYA];
+/* ---------- ヨーロッパ州 ★★：ポーランド・りんご畑と工場の進出（ワルシャワの南からドイツとの国境まで） ----------
+ ねらい：EU に後から加盟した東ヨーロッパの国。西ヨーロッパより賃金が安いので、西の国の会社が工場を作る（工場の進出）。EU の補助金で高速道路を整備。
+ りんご（EU で最も多く作る国）・じゃがいも・ライ麦の農業。西ヨーロッパへ働きに行く人。難しさ：村の道のぬかるみと穴、高速道路の工事、踏切 */
+const ST_POLAND={id:'eu-poland',area:'ヨーロッパ州',stars:2,name:'ポーランド・りんご畑と工場の進出',
+ scale:{h:26,v:.25,hBefore:24,hAfter:26},
+ before:[[0,150,'asphalt','りんご農家の果樹園'],[1.6,158,'dirt'],[3.2,140,'asphalt','ワルシャワ郊外の物流センター'],[4.6,120,'asphalt','西へ向かう分かれ道']],
+ fork:{name:'西へ向かう分かれ道',routes:[
+  {id:'motorway',lit:true,h:26,name:'新しい高速道路',desc:'EU の補助金も使って作られた、新しい高速道路です。速く走れますが、まだ工事中の区間があり、片側交互通行で待つことがあります。',bg:{sky:['#b4c6d6','#e6e8e2'],far:'#98a6ae',mid:'#7a9a62',midType:'pl_farm'},pts:[[0,120,'asphalt'],[2,110,'asphalt'],[4,96,'asphalt'],[6,88,'asphalt'],[8,80,'asphalt']]},
+  {id:'village',h:24,name:'村を通る古い道',desc:'畑と小さな村を通る古い道です。近道ですが、土の道は雨でぬかるみ、穴も多くあります。トラクターがゆっくり走っています。',bg:{sky:['#b4c6d6','#e6e8e2'],far:'#98a6ae',mid:'#6f9a52',midType:'pl_farm'},pts:[[0,120,'asphalt'],[1.4,118,'dirt'],[2.8,112,'dirt','じゃがいも畑の村'],[4.4,100,'dirt'],[5.8,90,'gravel'],[7,80,'asphalt']]}]},
+ after:[[0,80,'asphalt'],[1.4,70,'asphalt','ドイツの会社の自動車工場'],[3,40,'asphalt'],[4.4,22,'asphalt','オーデル川の国境の橋'],[5.4,24,'asphalt','国境（ポーランドとドイツ）']],
+ holes:true,hillK:.3,traffic:.9,oncoming:'euOn',dmgK:1,
+ sights:[
+  {name:'りんごの産地',at:'りんご農家の果樹園',text:'ワルシャワの南には、見わたすかぎりのりんご畑が広がります。ポーランドは EU の中でりんごをいちばん多く作る国で、ジュースにしたり、ほかの国へ輸出したりしています。'},
+  {name:'EU の物流',at:'ワルシャワ郊外の物流センター',text:'EU の中では、国境で荷物の検査をせずにトラックが行き来できます。ヨーロッパの真ん中にあるポーランドには、国をこえて荷物を配る大きな倉庫（物流センター）がたくさん作られています。'},
+  {name:'EU の補助金と高速道路',at:'西へ向かう分かれ道',text:'2004年に EU に加盟したポーランドは、EU から補助金を受けて、高速道路や鉄道を整備してきました。EU の中の、豊かな国と、そうでない国の経済の差（経済格差）を小さくするためのしくみです。'},
+  {name:'工場の進出',at:'ドイツの会社の自動車工場',text:'ポーランドは、ドイツなど西ヨーロッパの国より働く人の賃金が安いため、西ヨーロッパの会社が工場を作っています。ここで作った自動車や部品は、トラックでドイツなどへ運ばれます。'},
+  {name:'国境をこえて働く人',at:'国境（ポーランドとドイツ）',text:'オーデル川がポーランドとドイツの国境です。橋をわたるだけで、パスポートを見せずにドイツへ入れます。より高い賃金を求めて、ドイツやイギリスなどへ働きに行くポーランドの人も多くいます。'}],
+ lit:['ワルシャワ郊外の物流センター','ドイツの会社の自動車工場','国境（ポーランドとドイツ）'],
+ shout:['Uważaj!','Co robisz?!','Wolniej!','Hej, ty!'],
+ course:[
+  {sec:'before',at:.4,type:'crest',h:1,len:14},
+  {sec:'before',at:.8,type:'rail',len:6},/* 踏切：貨物列車が通る */
+  {sec:'motorway',at:.45,type:'works',len:60},/* 高速道路の工事（片側交互通行） */
+  {sec:'village',at:.3,type:'mud',len:30},/* 土の道のぬかるみ */
+  {sec:'village',at:.6,type:'crest',h:1.2,len:12},
+  {sec:'village',at:.8,type:'mud',len:24},
+  {sec:'after',at:.25,type:'crest',h:.8,len:16}],
+ rivers:[{near:'オーデル川の国境の橋',dx:40,w:40,depth:3,name:'オーデル川',bridge:{limit:40,name:'国境の橋'}}],
+ quiz:[
+  {q:'ポーランドの首都はどこですか。',a:'ワルシャワ',w:['プラハ','ブダペスト','クラクフ'],note:'ワルシャワはポーランドの中部、ビスワ川の岸にある首都です。'},
+  {q:'ポーランドが EU に加盟したのは、いつごろですか。',a:'2004年',w:['1958年','1993年','2020年'],note:'2004年に、ポーランドなど東ヨーロッパの国々がまとめて EU に加盟しました。'},
+  {q:'ポーランドと西にとなり合う国との国境になっている川はどれですか。',a:'オーデル川',w:['ライン川','ドナウ川','ボルガ川'],note:'オーデル川とナイセ川が、ポーランドとドイツの国境になっています。'},
+  {q:'西ヨーロッパの会社が、ポーランドなど東ヨーロッパに工場を作る主な理由はどれですか。',a:'働く人の賃金が安いから',w:['石油が多くとれるから','気候が暖かいから','海に面した港が多いから'],note:'工場が進出すると、仕事がふえる一方で、西ヨーロッパでは工場がへり、仕事を失う人も出ます。'},
+  {q:'EU の中で、加盟国のあいだの経済の差を何といいますか。',a:'経済格差',w:['貿易摩擦','産業の空洞化','南北問題'],note:'西ヨーロッパの国と、あとから加盟した東ヨーロッパの国とのあいだには、経済格差があります。'},
+  {q:'EU が、経済の発展がおくれた地域に配るお金を何といいますか。',a:'補助金',w:['関税','ユーロ','税金の免除'],note:'補助金は、豊かな国が多く出し合ったお金で、道路や鉄道の整備などに使われます。'},
+  {q:'ポーランドが EU の中でいちばん多く作っている果物はどれですか。',a:'りんご',w:['オレンジ','オリーブ','バナナ'],note:'ワルシャワの南には、大きなりんごの産地があります。'},
+  {q:'寒い東ヨーロッパや北ヨーロッパで、昔から多く作られてきた作物はどれですか。',a:'ライ麦やじゃがいも',w:['米やさとうきび','オリーブやぶどう','綿花やカカオ'],note:'ライ麦やじゃがいもは、寒くやせた土地でも育ちます。'},
+  {q:'作物を育てることと、牛やぶたを飼うことを組み合わせた農業を何といいますか。',a:'混合農業',w:['地中海式農業','酪農','焼畑農業'],note:'ポーランドやドイツ、フランスなどで行われています。'},
+  {q:'ポーランドの人の多くが信仰している、キリスト教の宗派はどれですか。',a:'カトリック',w:['プロテスタント','正教会','イスラム教'],note:'ポーランドは、カトリックの信者がとても多い国です。'},
+  {q:'ポーランドの言葉は、ヨーロッパの言語のどのグループに入りますか。',a:'スラブ系言語',w:['ゲルマン系言語','ラテン系言語','アラビア語'],note:'東ヨーロッパには、ロシア語やポーランド語などのスラブ系言語を話す人が多くいます。'},
+  {q:'EU の中で、より高い賃金の国へ働きに行く人がふえると、もとの国ではどんな問題が起きますか。',a:'働く若い人が足りなくなる',w:['人口がふえすぎる','輸出がふえすぎる','通貨のユーロが使えなくなる'],note:'国をこえて自由に働けることは EU のよい点ですが、人が出ていく国では働き手が不足します。'}],
+ people:[{at:'りんご農家の果樹園',who:'りんご農家の人',
+   fig:{kind:'woman',shirt:'#c8432b',skin:'#f0c8a8'},toFig:{kind:'man',shirt:'#2f6fb0',skin:'#f2d3b1',hat:'helmet'},say:'自動車工場で働いている息子に、うちのりんごを届けてください。',item:'りんごのふくろ',to:'ドイツの会社の自動車工場',thanks:'ありがとうございます。前はドイツへ働きに行っていましたが、この工場ができて、家の近くで働けるようになりました。'}],
+ jobs:[
+  {id:'apple',pack:'crate',name:'りんごの木箱',to:'国境（ポーランドとドイツ）',kg:30,price:45,spoil:.02,fragile:.9,limit:0,why:'果樹園でとれたりんごを、国境の先のドイツの店へ運びます。はげしくゆらすと、りんごがいたみます。',color:'#c89a5a',mark:'#c8302a'},
+  {id:'carparts',pack:'box',name:'自動車部品の箱',to:'ドイツの会社の自動車工場',kg:20,price:40,spoil:0,fragile:1.4,limit:300,why:'物流センターから、自動車工場へ部品を届けます。工場は部品が届く時間を決めているので、遅れないように運びます。',color:'#d8dde2',mark:'#2f6fb0'},
+  {id:'potato',pack:'sack',name:'じゃがいものふくろ',to:'国境（ポーランドとドイツ）',kg:40,price:30,spoil:0,fragile:.3,limit:0,why:'村の畑でとれたじゃがいもを、ドイツの工場へ運び、ポテトチップスなどに加工します。',color:'#c8b48a',mark:'#7a5a3a'}],
+ cars:null,defaultCar:'lpick',
+ radio:[{id:'sun',text:'晴れた日です。広い平野がどこまでも続いています。'},{id:'rain',text:'雨の日です。村の土の道はぬかるんでいます。'},{id:'snow',text:'雪の日です。東ヨーロッパの冬は、西ヨーロッパより寒くなります。'},{id:'night',text:'夜に出発します。高速道路と町には街灯があります。'},{id:'dusk',text:'夕方に出発します。とちゅうで日がしずみ、暗くなります。'}],
+ skin:['#f2d3b1','#f0c8a8','#e8c49c','#f2d3b1','#e8c49c'],houses:'eu',
+ buildings:{'りんご農家の果樹園':[['plStore',16],['plHouse',34]],'ワルシャワ郊外の物流センター':[['euWare',14],['plBlock',40],['plBlock',66]],'じゃがいも畑の村':[['plHouse',10],['plChurch',26],['plHouse',44]],'ドイツの会社の自動車工場':[['euFactory',18],['plBlock',44],['plBlock',70]],'国境（ポーランドとドイツ）':[['plBorder',6]]},
+ bg:{sky:['#b4c6d6','#e6e8e2'],far:'#98a6ae',mid:'#6f9a52',midType:'pl_apple',ground:'lp_drygrass_kenya'},
+ zones:[{at:'りんご農家の果樹園',dx:-300,bg:{sky:['#b4c6d6','#e6e8e2'],far:'#98a6ae',mid:'#6f9a52',midType:'pl_apple'}},
+  {at:'ワルシャワ郊外の物流センター',dx:-60,bg:{sky:['#b8c4d0','#e6e6e4'],far:'#9aa4ac',mid:'#80887e',midType:'pl_ind'}},
+  {at:'@fork',dx:30,bg:'route'},
+  {at:'ドイツの会社の自動車工場',dx:-80,bg:{sky:['#b8c4d0','#e6e6e4'],far:'#9aa4ac',mid:'#80887e',midType:'pl_ind'}},
+  {at:'オーデル川の国境の橋',dx:-60,bg:{sky:['#b4c6d6','#e6e8e2'],far:'#98a6ae',mid:'#6f9a52',midType:'pl_farm'}}]};
+
+/* ---------- ヨーロッパ州 ★★★：ロシア・シベリアのタイガと油田（冬の西シベリア） ----------
+ ねらい：ヨーロッパ州とアジア州にまたがる世界一広い国。冷帯（亜寒帯）のタイガ、永久凍土、石油と天然ガスをパイプラインでヨーロッパへ輸出。
+ 冬は凍った川を道にする（冬道）。難しさ：一面の雪と氷、長い距離、木材トラック、1車線の林道 */
+const ST_RUSSIA={id:'eu-russia',area:'ヨーロッパ州',stars:3,name:'ロシア・シベリアのタイガと油田',
+ scale:{h:40,v:.25,hBefore:36,hAfter:40},
+ before:[[0,40,'asphalt','オビ川の港町'],[2,52,'gravel'],[4,60,'gravel','タイガの製材所'],[6.4,48,'gravel'],[8,44,'gravel','冬道の分かれ道']],
+ fork:{name:'冬道の分かれ道',routes:[
+  {id:'zimnik',h:34,name:'凍った川の上の冬道',desc:'冬のあいだだけ、凍った川の上に作られる道（冬道）です。平らで近道ですが、氷の上はとてもすべります。急ブレーキや急なハンドルに気をつけます。',bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#7a8a84',midType:'ru_river'},pts:[[0,44,'gravel'],[1,30,'gravel'],[2,26,'ice'],[4,26,'ice'],[6,26,'ice'],[8,26,'ice'],[9,30,'gravel'],[10,46,'gravel']]},
+  {id:'forest',h:40,name:'タイガの林道',desc:'針葉樹の森（タイガ）を通る、長い砂利の林道です。氷の上より安全ですが、遠回りで、1車線の区間では木材を運ぶトラックとすれちがいます。',bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#4a6a5a',midType:'ru_taiga'},pts:[[0,44,'gravel'],[2,64,'gravel'],[4,82,'gravel'],[6.4,70,'gravel'],[8.6,90,'gravel'],[11,66,'gravel'],[13,46,'gravel']]}]},
+ after:[[0,46,'gravel'],[2,58,'gravel','パイプラインの横の道'],[4.4,62,'gravel'],[6,56,'gravel','油田の採掘場'],[8,50,'gravel'],[9.6,48,'asphalt','油田の町']],
+ holes:true,hillK:.25,traffic:.7,oncoming:'euOn',dmgK:1.1,ice:{fr:.35,tq:1.4},/* ice：このコースの氷のすべりやすさ（fr＝まさつ、tq＝車輪を回す力。ふつうの凍った道は fr .07・tq .5）。冬道の氷は平らにならし、すべり止めの砂がまかれているので、少しすべりにくい。道は、ふみ固められた雪の砂利道（gravel）。ふきだまりは course の snow、冬道は ice */anchorEvery:18,
+ sights:[
+  {name:'ユーラシア大陸にまたがる国',at:'オビ川の港町',text:'ロシアは世界でいちばん面積が広い国です。ウラル山脈より西はヨーロッパ州、東はアジア州に入り、首都モスクワはヨーロッパ側にあります。ここはウラル山脈の東の西シベリアで、オビ川は北極海へ流れます。'},
+  {name:'タイガ',at:'タイガの製材所',text:'シベリアには、もみやからまつなどの針葉樹の森が、どこまでも広がります。この森をタイガといいます。切った木は木材や紙の原料になり、日本へも輸出されています。'},
+  {name:'冬道',at:'冬道の分かれ道',text:'シベリアは冬にはマイナス30℃より寒くなり、川の氷は厚さ1m近くになります。冬のあいだは、凍った川の上を道として使い、トラックで荷物を運びます。春になると氷がとけて、通れなくなります。'},
+  {name:'永久凍土とパイプライン',at:'パイプラインの横の道',text:'シベリアの地面の下には、一年中凍ったままの土（永久凍土）があります。建物の熱で土がとけると、地面がしずんで建物がかたむくため、建物は高い柱の上に建てます。石油や天然ガスを運ぶパイプラインも、地面からうかせています。'},
+  {name:'資源の輸出',at:'油田の採掘場',text:'ロシアは石油や天然ガスの産出が多く、パイプラインでヨーロッパの国々へ輸出してきました。輸出の多くを資源がしめる国です。'}],
+ lit:['オビ川の港町','油田の採掘場','油田の町'],
+ shout:['Осторожно!','Ты что?!','Тише едь!','Эй, ты!'],
+ course:[
+  {sec:'before',at:.35,type:'crest',h:1,len:14},
+  {sec:'before',at:.7,type:'snow',len:18},/* 雪のふきだまり */
+  {sec:'forest',at:.2,type:'crest',h:1.4,len:12},
+  {sec:'forest',at:.45,type:'narrow',len:140},/* 1車線の林道（待避所でだけ、すれちがえる） */
+  {sec:'forest',at:.75,type:'snow',len:22},
+  {sec:'after',at:.3,type:'snow',len:18},
+  {sec:'after',at:.7,type:'crest',h:1,len:14}],
+ rivers:[],
+ quiz:[
+  {q:'ロシアの首都はどこですか。',a:'モスクワ',w:['サンクトペテルブルク','ノボシビルスク','キーウ'],note:'モスクワは、ウラル山脈より西のヨーロッパ側にあります。'},
+  {q:'ロシアのヨーロッパ側とアジア側（シベリア）を分ける山脈はどれですか。',a:'ウラル山脈',w:['アルプス山脈','ヒマラヤ山脈','ピレネー山脈'],note:'ウラル山脈は、北から南へ長くつらなる、なだらかな山脈です。'},
+  {q:'シベリアに広がる針葉樹の森を何といいますか。',a:'タイガ',w:['ツンドラ','サバナ','ステップ'],note:'タイガは冷帯（亜寒帯）に見られる森で、木材の産地です。'},
+  {q:'一年中凍ったままの地面を何といいますか。',a:'永久凍土',w:['火山灰','黒土（チェルノーゼム）','砂丘'],note:'建物の熱で凍土がとけないように、建物を高い柱の上に建てます。'},
+  {q:'シベリアの大部分が入る気候帯はどれですか。',a:'冷帯（亜寒帯）',w:['温帯','乾燥帯','熱帯'],note:'冬はとても寒く、夏は短いけれど気温が上がります。'},
+  {q:'ロシアが、パイプラインでヨーロッパの国々へ多く輸出してきた資源はどれですか。',a:'天然ガスと石油',w:['鉄鉱石と石炭','金とダイヤモンド','ボーキサイトと銅'],note:'資源の輸出が、ロシアの経済を大きく支えています。'},
+  {q:'冬のシベリアで、凍った川の上を道として使うのはなぜですか。',a:'道路が少なく、平らで厚い氷の上を走れるから',w:['夏より燃料が安くなるから','川の水がなくなるから','法律で決められているから'],note:'春に氷がとけると、冬道は使えなくなります。'},
+  {q:'ロシアについて正しいものはどれですか。',a:'世界でいちばん面積が広い',w:['EU に加盟している','世界でいちばん人口が多い','国土の大部分が熱帯である'],note:'ロシアの面積は日本の約45倍です。EU には加盟していません。'},
+  {q:'ロシアの人の多くが信仰している、キリスト教の宗派はどれですか。',a:'正教会',w:['カトリック','プロテスタント','仏教'],note:'正教会の教会には、たまねぎのような形の屋根が見られます。'},
+  {q:'モスクワとウラジオストクを結ぶ、世界でいちばん長い鉄道を何といいますか。',a:'シベリア鉄道',w:['新幹線','ユーロスター','大陸横断鉄道'],note:'全長は約9300kmあり、終点まで7日ほどかかります。'},
+  {q:'北極海に面した、木がほとんど育たない寒い地域の土地を何といいますか。',a:'ツンドラ',w:['タイガ','パンパ','プレーリー'],note:'ツンドラでは、夏の短いあいだだけ、こけや草が育ちます。'},
+  {q:'シベリアの川（オビ川・エニセイ川など）は、どの海へ流れますか。',a:'北極海',w:['黒海','地中海','インド洋'],note:'北へ流れる川は、春に上流から氷がとけるため、下流で洪水が起きやすくなります。'}],
+ people:[{at:'タイガの製材所',who:'製材所で働く人',
+   fig:{kind:'man',shirt:'#5a6a4a',skin:'#f2d3b1'},toFig:{kind:'woman',shirt:'#c8432b',skin:'#f0c8a8',hat:'helmet'},say:'油田で働いている娘に、この手紙と手袋を届けてください。',item:'手紙と手袋',to:'油田の町',thanks:'ありがとうございます。油田の仕事は、2週間か1か月ずつ泊まりこみで働き、そのあと家に帰って休むしくみです。冬はとても寒いので、手袋は大事です。'}],
+ jobs:[
+  {id:'food',pack:'box',name:'食料の箱',to:'油田の町',kg:20,price:60,spoil:0,fragile:1,limit:660,why:'冬道が使えるうちに、油田の町へ食料を運びます。春に氷がとけると、トラックでは運べなくなります。',color:'#d8d0c0',mark:'#2f6f4a'},
+  {id:'pipe',pack:'crate',name:'パイプの部品',to:'油田の採掘場',kg:90,price:55,spoil:0,fragile:.3,limit:0,why:'石油をくみ上げる設備や、パイプラインを直すための鉄のパイプを運びます。とても重い荷物です。',color:'#8a9096',mark:'#3a3a3a'},
+  {id:'logs',pack:'crate',name:'板にした木材',to:'オビ川の港町',kg:70,price:45,spoil:0,fragile:.4,limit:0,why:'製材所で板にした木材を、港町へ運びます。夏になると、川の船で運び出します。',color:'#d8b886',mark:'#8a6a3a'}],
+ cars:null,defaultCar:'htruck',
+ radio:[{id:'snow',text:'雪の日です。気温はマイナス25℃です。'},{id:'sun',text:'晴れた冬の日です。晴れた日ほど冷えこみ、気温はマイナス35℃です。'},{id:'night',text:'冬の夜に出発します。冬のシベリアは、昼が短く夜が長くなります。'},{id:'dusk',text:'夕方に出発します。午後3時すぎには日がしずみます。'}],
+ skin:['#f2d3b1','#f0c8a8','#e8c49c','#f2d3b1','#d8b088'],houses:'eu',
+ buildings:{'オビ川の港町':[['ruBlock',14],['ruBlock',40],['ruIzba',62],['ruChurch',78]],'タイガの製材所':[['noSaw',16],['ruIzba',34]],'パイプラインの横の道':[['ruPipe',0],['ruPipe',26]],'油田の採掘場':[['ruPump',8],['ruPump',22],['ruRig',40],['ruTank',62]],'油田の町':[['ruBlock',12],['ruBlock',38],['ruChurch',60],['ruBlock',78]]},
+ bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#4a6a5a',midType:'ru_taiga',ground:'lp_drygrass_kenya'},
+ zones:[{at:'オビ川の港町',dx:-300,bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#7a8a84',midType:'ru_river'}},
+  {at:'タイガの製材所',dx:-60,bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#4a6a5a',midType:'ru_taiga'}},
+  {at:'@fork',dx:30,bg:'route'},
+  {at:'パイプラインの横の道',dx:-60,bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#6a7a74',midType:'ru_oil'}},
+  {at:'油田の町',dx:-120,bg:{sky:['#c4d0dc','#eef0f2'],far:'#a8b4c0',mid:'#7a8480',midType:'ru_town'}}]};
+
+ST_GERMANY.cars=ST_KENYA.cars;ST_FRANCE.cars=ST_KENYA.cars;ST_SPAIN.cars=ST_KENYA.cars;ST_NORWAY.cars=ST_KENYA.cars;ST_POLAND.cars=ST_KENYA.cars;ST_RUSSIA.cars=ST_KENYA.cars;/* ヨーロッパ州の車は、いまはケニアと同じ（ヨーロッパの車の絵ができたら足す） */
+const STAGES=[ST_EHIME,ST_CHINA,ST_INDIA,ST_MALAYSIA,ST_NEPAL,ST_GERMANY,ST_FRANCE,ST_SPAIN,ST_POLAND,ST_NORWAY,ST_RUSSIA,ST_KENYA];
 /* いま走るステージ：アドレスの ?stage= か、前に選んだステージ。はじめはいちばん上（はじめての道） */
 const STAGE=(()=>{let id=new URLSearchParams(location.search).get('stage');try{id=id||localStorage.getItem('trail-driver-stage')}catch(e){}return STAGES.find(s=>s.id===id)||STAGES[0]})();
 /* 荷物の形と物理の性質（仕事の pack で選ぶ）。w・h＝大きさ（m）、fr・frs＝すべりにくさ（動いているとき・止まっているとき）、rest＝はね返り、
@@ -801,7 +917,14 @@ const LANEOBJ={
   es_olive:[{t:'sheep',w:3},{t:'tractor',w:2},{t:'cnCar',w:2},{t:'hole',w:1}],
   es_green:[{t:'cnBox',w:3},{t:'cnCar',w:2},{t:'scooter',w:1}],
   no_fjord:[{t:'cnCar',w:3},{t:'logtruck',w:2},{t:'cnBus',w:1}],
-  no_mount:[{t:'sheep',w:2},{t:'rockfall',w:2},{t:'cnCar',w:1},{t:'logtruck',w:1}]};
+  no_mount:[{t:'sheep',w:2},{t:'rockfall',w:2},{t:'cnCar',w:1},{t:'logtruck',w:1}],
+  pl_apple:[{t:'tractor',w:3},{t:'cnCar',w:2},{t:'cnBox',w:1},{t:'hole',w:1}],
+  pl_farm:[{t:'tractor',w:2},{t:'cnCar',w:2},{t:'cattle',w:1},{t:'hole',w:2}],
+  pl_ind:[{t:'cnBox',w:5},{t:'cnCar',w:3},{t:'cnBus',w:1}],
+  ru_river:[{t:'logtruck',w:2},{t:'tanker',w:2},{t:'cnCar',w:1}],/* 冬道（凍った川）にも、トラックが走る */
+  ru_taiga:[{t:'logtruck',w:4},{t:'tanker',w:1},{t:'hole',w:2}],
+  ru_town:[{t:'cnCar',w:3},{t:'cnBus',w:1},{t:'tanker',w:1}],
+  ru_oil:[{t:'tanker',w:4},{t:'cnBox',w:2},{t:'logtruck',w:1},{t:'hole',w:1}]};
 /* 物の種類。len＝長さ（m）、h＝高さ（m）、v＝進む速さ（m/秒。0は止まっている、マイナスは向かってくる）、car＝車（速くぶつかると事故になる）、
    solid＝ぶつかると車がいたむ物、soft＝人や動物（車は急ブレーキで止まる）、work＝外で働く人（または人が連れた家畜）なので、夜は出さない、herd＝群れの数、cross＝ときどきレーンをまたいで動く、name＝名前 */
 const LTYPE={
@@ -920,7 +1043,7 @@ function buildTrack(routeId){const S=STAGE,kh=S.scale.h,kv=S.scale.v,base=1850,p
     if(f.type==='scree'){const L1=f.len,L2=span-L1;for(const q of fine){if(q.x<=x0||q.x>=x1)continue;const u=q.x-x0;let r;if(u<L1){const t=u/L1;r=t<.15?(t/.15)**2*.15:t;q.surf='scree'}else{const t=(u-L1)/L2;r=1-t*t*(3-2*t)}q.y+=f.h*r}featAnc.push(x0+L1+7);for(let k=0;k<6;k++)featScree.push(x0+L1*(.15+k*.14))}
     if(f.type==='mud'){featMud.push({x0,x1,depth:f.depth});featAnc.push(x1+MUD.edge+5)}
     if(f.type==='rockfall')featFall.push({x0,x1});/* 落石の多いがけの下 */
-    if(f.type==='tunnel')featTun.push({x0,x1,limit:f.limit});/* 山をぬけるトンネル（limit＝高さ制限 m） */
+    if(f.type==='tunnel')featTun.push({x0,x1,limit:f.limit,bypass:f.bypass});/* 山をぬけるトンネル（limit＝高さ制限 m） */
     if(GIMT.includes(f.type))featGim.push({...f,x0,x1});
     if(f.type==='snow'||f.type==='ice'){for(const q of fine)if(q.x>x0&&q.x<x1&&!q.river)q.surf=f.type;featAnc.push(x0+(x1-x0)*.55,x1+6)}}
   /* 夜は市場の店が出ないので、市場の所は工事の片側交互通行（車線規制）にする。夕方に出発した日は、暗くなってから通る市場（道の (dusk.from＋dusk.to)/2 より先）も同じ */
@@ -1012,7 +1135,7 @@ function fuelNeed(){const c=PICK.car,kg=c.kg+PICK.n*PICK.job.kg;return ((kg/c.kg
 function ensureGround(force){const cx=G.car?G.car.ch.position.x/M:0,a=cx-80,b=cx+200;if(!force&&cx-40>G.gx0&&cx+120<G.gx1)return;
   for(const s of G.ground)Composite.remove(ENG.world,s);G.ground=[];const P=G.T.pts;
   for(let i=0;i<P.length-1;i++){const p=P[i],q=P[i+1];if(q.x<a-10||p.x>b+30)continue;const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy),ang=Math.atan2(-dy,dx),th=3;
-    const fr=q.mud?.22:(G.rain&&(q.surf==='dirt'||q.surf==='rock'||q.surf==='rough'))?.4:{asphalt:1,gravel:.85,dirt:.8,rock:.75,rough:.75,scree:SCREE.friction,snow:HARD.snow.fr,ice:HARD.ice.fr}[q.surf]||.8;
+    const fr=q.mud?.22:(G.rain&&(q.surf==='dirt'||q.surf==='rock'||q.surf==='rough'))?.4:{asphalt:1,gravel:.85,dirt:.8,rock:.75,rough:.75,scree:SCREE.friction,snow:HARD.snow.fr,ice:(STAGE.ice||HARD.ice).fr}[q.surf]||.8;
     const vs=[{x:p.x*M,y:-p.y*M},{x:q.x*M,y:-q.y*M},{x:q.x*M,y:-(q.y-th)*M},{x:p.x*M,y:-(p.y-th)*M}],cx=(p.x+q.x)/2*M,cy=-((p.y+q.y)/2-th/2)*M;/* となりと辺を共有する四角形にして、つなぎ目の角に車輪が引っかからないようにする */
     const s=Body.create({isStatic:true,friction:fr,frictionStatic:fr*1.2,restitution:0,label:'g'});Body.setVertices(s,vs);Body.setPosition(s,Matter.Vertices.centre(vs));G.ground.push(s)}
   /* 岩の道の石 */
@@ -1096,10 +1219,10 @@ function spawnCows(){const pl=G.T.places.find(p=>p.name==='谷底の村'),x=pl?p
 let paused=false;/* はじめの画面（コースを選ぶ画面）にもどる */
 function toTitle(){paused=false;if(G)G.done=true;mode='title';['sBoard','sLoad','sResult','sTalk'].forEach(id=>{if($(id))$(id).hidden=true});['touch','card2','fork','lesson'].forEach(id=>{if($(id))$(id).style.display='none'});$('sTitle').hidden=false}
 function pauseMenu(){if(!G||G.done||mode!=='drive')return;paused=true;talk('<span class="area">一時停止</span><h2>走りを止めています</h2><p>メニューやコースの選択にもどると、この走りは終わりになり、荷物は届けられません。</p><p class="note">Esc キーでも走りにもどれます。</p>',[['走りにもどる',()=>{paused=false}],['コースの選択にもどる',()=>{$('touch').style.display='none';toTitle()},1],['メニューにもどる',()=>{paused=false;G.done=true;mode='result';$('touch').style.display='none';$('card2').style.display='none';$('fork').style.display='none';openBoard()},1]])}
-addEventListener('keydown',e=>{if(e.code==='Escape'){if(mode==='drive')pauseMenu();else if(paused&&mode==='talk')$('tkBtns').querySelector('button').click();else if(['board','load','result'].includes(mode))toTitle();return}keys[e.code]=true;if(mode==='drive'&&G&&!e.repeat){if(e.code==='KeyB')dropOne();if(e.code==='KeyG')toggle('gear');if(e.code==='KeyF')toggle('awd');if(e.code==='KeyL')toggle('lock');if(e.code==='KeyC')winchToggle();if(e.code==='KeyH')toggle('lights');if(e.code==='KeyW')shift(1);if(e.code==='KeyS')shift(-1);if(e.code==='ArrowUp')laneTo(0);if(e.code==='ArrowDown')laneTo(1);if(e.code==='KeyR')openRepair()}if(mode==='drive'&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(mode==='drive'&&G&&G.atFork){const k={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code];if(k!==undefined&&STAGE.fork.routes[k])chooseFork(STAGE.fork.routes[k].id)}initAudio()});
+addEventListener('keydown',e=>{if(e.code==='Escape'){if(mode==='drive')pauseMenu();else if(paused&&mode==='talk')$('tkBtns').querySelector('button').click();else if(['board','load','result'].includes(mode))toTitle();return}keys[e.code]=true;if(mode==='drive'&&G&&!e.repeat){if(e.code==='KeyB')dropOne();if(e.code==='KeyG')toggle('gear');if(e.code==='KeyF')toggle('awd');if(e.code==='KeyL')toggle('lock');if(e.code==='KeyC')winchToggle();if(e.code==='KeyH')toggle('lights');if(e.code==='KeyW')shift(1);if(e.code==='KeyS')shift(-1);if(e.code==='ArrowUp')laneUp();if(e.code==='ArrowDown')laneDown();if(e.code==='KeyR')openRepair()}if(mode==='drive'&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(mode==='drive'&&G&&G.atFork){const k={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code];if(k!==undefined&&STAGE.fork.routes[k])chooseFork(STAGE.fork.routes[k].id)}initAudio()});
 addEventListener('keyup',e=>{keys[e.code]=false});
 const pad=(id,f)=>{const el=$(id);const on=e=>{e.preventDefault();f(1);el.classList.add('on');initAudio()},off=e=>{e.preventDefault();f(0);el.classList.remove('on')};el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off)};
-pad('tGas',v=>touchG=v);pad('tBrake',v=>touchB=v);$('tDrop').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')dropOne()});[['tGear','gear'],['tAwd','awd'],['tLock','lock']].forEach(([id,k])=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')toggle(k)}));$('tWinch').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')winchToggle()});pad('tReel',v=>touchR=v);$('tFar').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')laneTo(0)});$('tNear').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')laneTo(1)});$('tUp').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')shift(1)});$('tDn').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')shift(-1)});pad('tBoost',v=>touchX=v);$('tLight').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')toggle('lights')});$('tFix').addEventListener('pointerdown',e=>{e.preventDefault();openRepair()});
+pad('tGas',v=>touchG=v);pad('tBrake',v=>touchB=v);$('tDrop').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')dropOne()});[['tGear','gear'],['tAwd','awd'],['tLock','lock']].forEach(([id,k])=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')toggle(k)}));$('tWinch').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')winchToggle()});pad('tReel',v=>touchR=v);$('tFar').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')laneUp()});$('tNear').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')laneDown()});$('tUp').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')shift(1)});$('tDn').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')shift(-1)});pad('tBoost',v=>touchX=v);$('tLight').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='drive')toggle('lights')});$('tFix').addEventListener('pointerdown',e=>{e.preventDefault();openRepair()});
 
 /* ギア・4WD・デフロック */
 /* キーの割り当て（右手は矢印キーで運転、左手は WASD のあたりで変速と装置）
@@ -1120,6 +1243,12 @@ function winchToggle(minX){const C=G.car,ch=C.ch;if(G.winch){Composite.remove(EN
   say('ウィンチ','綱をかけました',`${TOUCH?'「巻く」ボタン':'X キー'}を押しているあいだ、綱を巻いて車を引っぱります。もう一度 ${TOUCH?'「ウィンチ」':'C キー'}で外します。`,6)}
 /* ================= レーン（奥・手前）と、道を行き来する車・人・動物 ================= */
 function laneTo(k){if(!G||G.crash||G.lane===k)return;G.lane=k}
+const laneOf=z=>z<-.5?-1:z<.5?0:1;/* レーンの番号：-1＝トンネルの迂回路（奥のさらに奥）、0＝奥（ふだん走るレーン）、1＝手前（向かってくる車のレーン） */
+/* 迂回路に入れるトンネル（背の高い車で、入口の区間にいるとき） */
+function byZone(){if(!G||!G.car||!G.T)return null;const [b0,b1]=carEnds();for(const t of G.T.tunnels||[]){if(!t.bypass||!t.limit)continue;const gx=t.x0-GIM.tunnel.gauge;if(b1>gx-GIM.tunnel.by&&b1<gx+.5&&loadHeight()>t.limit)return t}return null}
+function byOn(){if(!G||!G.T)return null;const x=G.car.ch.position.x/M;return (G.T.tunnels||[]).find(t=>t.bypass&&x>t.x0-GIM.tunnel.gauge-GIM.tunnel.by-10&&x<t.x1+8)||null}
+function laneUp(){if(!G)return;if(G.lane===0&&byZone()){G.lane=-1;G.byIn=1;say('迂回路',`${byZone().bypass}に入ります`,'トンネルの横の山を回る古い道です。トンネルより遠回りですが、高さの制限はありません。トンネルをすぎると、もとの道にもどります。',7);return}laneTo(0)}
+function laneDown(){if(!G)return;if(G.lane===-1){const [b0,b1]=carEnds(),t=byOn();if(t&&b1>t.x0-GIM.tunnel.gauge)return;/* 迂回路に入ったあとは、トンネルをすぎるまでもどれない */G.lane=0;return}laneTo(1)}
 function laneRegion(x){const [k1,k2,t]=bgMidAt(x);return t<.5?k1:k2}
 function laneOK(x0,x1){const T=G.T;if(x0<40||x1>T.len-30)return false;if(T.rivers.some(r=>x1>r.x0-6&&x0<r.x1+6))return false;if(T.mud.some(m=>x1>m.x0-3&&x0<m.x1+3))return false;for(let x=x0;x<=x1;x+=2){if(heightAt(T,x).surf==='scree')return false}return true}
 function laneSpawn(t,x,lane){const L=LTYPE[t];if(!L||!laneOK(x-L.len,x+L.len)||!gimSpawnOK(x,L.len))return;const img=L.img?L.img[(Math.random()*L.img.length)|0]:null,len=img&&NPCSPR[img]?NPCSPR[img].len:L.len;G.lo.push({t,x,lane,lz:lane,v:L.v,dir:L.v<0?-1:1,len,img,seed:(Math.random()*997)|0,crossT:6+Math.random()*10,hit:0})}
@@ -1127,16 +1256,16 @@ function laneSpawn(t,x,lane){const L=LTYPE[t];if(!L||!laneOK(x-L.len,x+L.len)||!
 function carEnds(){const C=G.car,m=C.m,o=C.ch.position.x/M-C.ccx;return [o-m.ox+.3,o+m.w-m.ox-.3]}
 function laneStep(dt,vx){const C=G.car,ch=C.ch,px=ch.position.x/M;
   /* レーンを移る：となりのレーンにぶつかる物があると、移れない（車ならこすっていたむ） */
-  const was=G.lz<.5?0:1;G.lz+=Math.sign(G.lane-G.lz)*Math.min(Math.abs(G.lane-G.lz),dt/LANE.change);const now=G.lz<.5?0:1;
+  const was=laneOf(G.lz);G.lz+=Math.sign(G.lane-G.lz)*Math.min(Math.abs(G.lane-G.lz),dt/LANE.change);const now=laneOf(G.lz);
   if(now!==was){const [b0,b1]=carEnds(),blk=G.lo.find(o=>(o.lz<.5?0:1)===now&&LTYPE[o.t].h>0&&o.x+o.len/2>b0&&o.x-o.len/2<b1);
-    if(blk){const L=LTYPE[blk.t];G.lane=was;G.lz=was?.6:.4;if(L.car){blk.shout={text:STAGE.shout?STAGE.shout[(Math.random()*STAGE.shout.length)|0]:'!!',t:3};hurt(LANE.hit*.5,(()=>{const b=carEnds();return {x:(b[0]+b[1])/2,y:-G.car.ch.position.y/M+.6}})());G.shake=.4;say('レーン','となりの車とこすりました',`${L.name}が横にいたため、レーンを移れませんでした。前の道の小窓を見て、となりのレーンが空いているときに移ります。`,6)}else if(!G.said['lb'+blk.t]){G.said['lb'+blk.t]=1;say('レーン','となりのレーンに移れません',L.side||`${L.name}が横にいます。`,5)}}}
+    if(blk){const L=LTYPE[blk.t];G.lane=was;G.lz=was>0?.6:was<0?-.6:.4;if(L.car){blk.shout={text:STAGE.shout?STAGE.shout[(Math.random()*STAGE.shout.length)|0]:'!!',t:3};hurt(LANE.hit*.5,(()=>{const b=carEnds();return {x:(b[0]+b[1])/2,y:-G.car.ch.position.y/M+.6}})());G.shake=.4;say('レーン','となりの車とこすりました',`${L.name}が横にいたため、レーンを移れませんでした。前の道の小窓を見て、となりのレーンが空いているときに移ります。`,6)}else if(!G.said['lb'+blk.t]){G.said['lb'+blk.t]=1;say('レーン','となりのレーンに移れません',L.side||`${L.name}が横にいます。`,5)}}}
   /* 新しく出てくる物（小窓の先の方に出す） */
   if(G.loNext<px+LANE.look-10)G.loNext=px+LANE.look+5;/* 出てくる所は、いつも小窓の先のほう */
   if(G.calm){G.loNext=Math.max(G.loNext,px+LANE.look+5);G.onT=Math.max(G.onT,3)}/* 練習中は、ほかの車を出さない */
   else if(px>G.loNext-LANE.look-15){const L=(LANEOBJ[laneRegion(G.loNext)]||LANEOBJ.savanna).filter(o=>!(G.night&&LTYPE[o.t].work)),sum=L.reduce((a,o)=>a+o.w,0);let r=Math.random()*sum,pick=L[0];for(const o of L){r-=o.w;if(r<=0){pick=o;break}}
     if(pick){const T0=LTYPE[pick.t];laneSpawn(pick.t,G.loNext,T0.car||pick.t==='bike'||pick.t==='carrier'?0:(Math.random()<.5?0:1))}G.loNext+=LANE.every*(STAGE.traffic||1)*(.6+Math.random()*.9)}
   G.onT-=dt;if(G.onT<=0&&!G.calm){G.onT=LANE.oncoming*(STAGE.traffic||1)*(.6+Math.random()*.8);laneSpawn(STAGE.oncoming||'oncoming',px+LANE.look+25,1)}
-  const [b0,b1]=carEnds(),my=G.lz<.5?0:1;
+  const [b0,b1]=carEnds(),my=laneOf(G.lz);
   for(const o of G.lo){const L=LTYPE[o.t];
     if(o.v&&!gimLaneHold(o)){const nx=o.x+o.v*dt;if(Math.abs(o.x-px)>40&&!laneOK(nx-o.len/2,nx+o.len/2))o.gone=1;else o.x=nx}/* 自分の車の近くでは止まらずに通りすぎる */
     if(L.cross){o.crossT-=dt;if(o.crossT<=0){o.crossT=8+Math.random()*10;if(Math.random()<.5)o.lane=1-o.lane}o.lz+=Math.sign(o.lane-o.lz)*Math.min(Math.abs(o.lane-o.lz),dt*.25)}
@@ -1272,6 +1401,7 @@ function drawLaneWin(){if(!LANE.window||!G||!G.car)return;const w=Math.round(Mat
   for(const r of G.T.rivers){const a=XX(r.x0),b=XX(r.x1);if(b<rx||a>rx+rw)continue;g.fillStyle='rgba(70,140,200,.85)';g.fillRect(a,ry-4,b-a,rh+8)}
   for(const m of G.T.mud){const a=XX(m.x0),b=XX(m.x1);if(b<rx||a>rx+rw)continue;g.fillStyle='rgba(74,52,34,.9)';g.fillRect(a,ry,b-a,rh)}
   gimWinRoad(XX,rx,rw,ry,rh);
+  for(const t of G.T.tunnels||[]){if(!t.bypass||!t.limit)continue;const on=G.lz<-.1;if(!on&&loadHeight()<=t.limit)continue;const gx=t.x0-GIM.tunnel.gauge,a=XX(gx-GIM.tunnel.by),b=XX(t.x1+4);if(b<rx||a>rx+rw)continue;/* 迂回路のレーン（背の高い車のときだけ、トンネルの前で点滅する） */const bl=on||(performance.now()/350|0)%2;g.fillStyle=bl?'rgba(255,176,0,.9)':'rgba(255,176,0,.35)';g.fillRect(a,ry-4,b-a,lh*.42+4);g.fillStyle='#1e1f22';g.font='bold 10px "BIZ UDPGothic",sans-serif';g.fillText('↑ 迂回路（'+t.bypass+'）',Math.max(rx+4,a+4),ry+lh*.3);g.fillStyle='rgba(40,40,40,.85)';g.fillRect(XX(t.x0),ry+lh*.42,XX(t.x1)-XX(t.x0),lh*1.58);g.fillStyle='rgba(255,255,255,.8)';g.font='10px "BIZ UDPGothic",sans-serif';g.fillText('トンネル '+t.limit+'m',Math.max(rx+4,XX(t.x0)+4),ry+lh*1.1)}
   g.strokeStyle='rgba(255,255,255,.7)';g.setLineDash([6,6]);g.lineDashOffset=(px*k)%12;g.lineWidth=1.5;g.beginPath();g.moveTo(rx,ry+lh);g.lineTo(rx+rw,ry+lh);g.stroke();g.setLineDash([]);
   for(const o of G.lo){const L=LTYPE[o.t],a=XX(o.x-o.len/2),b=XX(o.x+o.len/2);if(b<rx||a>rx+rw)continue;const cy=ry+lh*(o.lz+.5),hh=lh*.62;
     if(gimWin(o,a,b,cy,hh))continue;
@@ -1280,7 +1410,7 @@ function drawLaneWin(){if(!LANE.window||!G||!G.car)return;const w=Math.round(Mat
     if(o.t==='rockfall'){g.fillStyle='#b0a596';g.beginPath();g.moveTo(a,cy+hh*.4);g.lineTo(a+1,cy-hh*.3);g.lineTo(b-1,cy-hh*.35);g.lineTo(b,cy+hh*.4);g.fill();continue}
     if(o.t==='log'){g.fillStyle='#8a6340';g.fillRect(a,cy-hh*.55,Math.max(4,b-a),hh*1.1);continue}
     g.fillStyle=o.t==='zebra'?'#f4f2ec':o.t==='goat'?'#d8cfc0':o.t==='cattle'?'#a06a42':o.t==='donkey'?'#8a8580':o.t==='giraffe'?'#d9a35a':'#ffd28a';const n=L.herd||1;for(let i=0;i<n;i++){g.beginPath();g.arc(a+(b-a)*(i+.5)/n,cy+((i*37)%7-3)*hh*.08,3,0,7);g.fill()}}
-  const cy=ry+lh*(G.lz+.5);g.fillStyle='#ffb547';g.beginPath();g.roundRect(carX-12,cy-lh*.32,22,lh*.64,4);g.fill();g.fillStyle='#0d1117';g.beginPath();g.moveTo(carX+7,cy);g.lineTo(carX+1,cy-4);g.lineTo(carX+1,cy+4);g.fill();
+  const cy=ry+lh*(G.lz<0?.5+G.lz*.33:G.lz+.5);g.fillStyle='#ffb547';g.beginPath();g.roundRect(carX-12,cy-lh*.32,22,lh*.64,4);g.fill();g.fillStyle='#0d1117';g.beginPath();g.moveTo(carX+7,cy);g.lineTo(carX+1,cy-4);g.lineTo(carX+1,cy+4);g.fill();
   g.restore();g.restore()}
 /* 燃える車 */
 
@@ -1327,11 +1457,11 @@ function hardStep(dt,vx,x,touch,gas){const C=G.car,ch=C.ch,bodies=[ch,...C.wheel
  goat：荷台のヤギ。hop＝ひとりでにはねる回数（1秒あたり）、bump＝車がはねたときにヤギがはねる強さ
  crane：港のクレーン。tol＝クレーンの真下に止めるときの、ずれてよい長さ（m）
  dusk：夕方に出発する日。from・to＝道の何割の所で暗くなりはじめ、何割の所で夜になるか
- tunnel：高さ制限のあるトンネル。gauge＝トンネルの何 m 手前に高さの見本の棒を立てるか
+ tunnel：高さ制限のあるトンネル。gauge＝トンネルの何 m 手前に高さの見本の棒を立てるか、by＝迂回路（bypass があるトンネルだけ）に入れる区間の長さ（m。見本の棒の手前）
  fresh：鮮度。この数字は仕事ごとの spoil（1分あたりに落ちる割合）で決める */
 const GIM={ferry:{deck:14,wait:16,cross:14,far:6},rail:{warn:5,train:[10,14],near:42},works:{go:10,stop:16,every:4},rise:{base:.1,per:.008,max:.7},
   slide:{near:34,h:2.6,clear:26},market:{shop:5,people:.22},narrow:{bay:60,bayLen:16},slosh:{T:1.7,damp:1.1,max:.9,k:1},goat:{hop:.35,bump:1},
-  crane:{tol:.6},dusk:{from:.2,to:.8},tunnel:{gauge:12}};
+  crane:{tol:.6},dusk:{from:.2,to:.8},tunnel:{gauge:12,by:45}};
 const GIMT=['rail','works','market','narrow','slide','collect'];
 /* 道を行き来する物（しかけで出す物） */
 Object.assign(LTYPE,{
@@ -1425,7 +1555,12 @@ function gimStep(dt,x,vx,gas){const T=G.T,px=x;if(G.h0===undefined&&G.t>1){const
   if(G.dusk){const D=GIM.dusk,p=Math.max(0,Math.min(1,(x/T.len-D.from)/(D.to-D.from)));G.nk=p*p*(3-2*p);G.night=G.nk>.55;if(G.nk>.3&&!G.said.dusk){G.said.dusk=1;say('夕方','日がしずんで、暗くなってきました',`ライト（${TOUCH?'ライトボタン':'H キー'}）をつけます。暗くなると、前の道や向かってくる車が見えにくくなります。`,9)}}
   /* D3 高さ制限 */
   for(const t of T.tunnels||[]){if(!t.limit)continue;const gx=t.x0-GIM.tunnel.gauge;if(x>gx-70&&x<gx&&!G.said['lim'+Math.round(gx)]){G.said['lim'+Math.round(gx)]=1;const top=loadHeight();say('高さ制限',`この先のトンネルは、高さ ${t.limit} m までです`,top>t.limit?`いまの車と荷物の高さは約 ${top.toFixed(1)} m です。高く積んだ荷物は、高さの見本の棒に当たって落ちます。荷物を低く積むか、別の道を選びます。`:`いまの車と荷物の高さは約 ${top.toFixed(1)} m なので、通れます。`,9)}
-    if(PICK.job.pack==='container'&&!G.unloaded){const [b0,b1]=carEnds(),top=loadHeight();if(top>t.limit&&b1>gx-.3&&b0<gx){const ch=G.car.ch,sh=(gx-.3-b1)*M;[ch,...G.car.wheels].forEach(b=>{Body.translate(b,{x:sh,y:0});Body.setVelocity(b,{x:Math.min(0,b.velocity.x),y:b.velocity.y})});if(!G.said.contTall){G.said.contTall=1;G.shake=.5;say('高さ制限','コンテナがトンネルに入りません','コンテナを積んだトラックは背が高く、このトンネルを通れません。分かれ道までもどれないので、ここでは別の道を選ぶ必要がありました。（もう一度走るときは、山をこえる道を選びます）',10)}}}}
+    if(t.bypass){/* 迂回路：背の高い車は、トンネルの手前で奥の迂回路へ。迂回路では天井と見本の棒に当たらない */const [b0,b1]=carEnds(),tall=loadHeight()>t.limit,on=G.lz<-.3;
+      if(tall&&!on&&b1>gx-GIM.tunnel.by&&b1<gx&&!G.said['by'+Math.round(gx)]){G.said['by'+Math.round(gx)]=1;say('迂回路',`トンネルを通れません。奥の「${t.bypass}」へ入ります`,`車と荷物の高さが ${t.limit} m をこえています。${TOUCH?'「奥」のボタン':'↑キー'}を押して、点滅している奥の迂回路へ入ります。見本の棒より先では入れません。`,10)}
+      if(x>gx-GIM.tunnel.by-10&&x<t.x1+8)for(const b of G.GB)if(b.label==='ceil'||b.label==='gauge')b.collisionFilter.mask=on?0:8;
+      if(G.lane===-1&&b0>t.x1+4){G.lane=0;G.byIn=0}/* トンネルをすぎたら、もとの道にもどる */
+      if(on)continue}
+    if(PICK.job.pack==='container'&&!G.unloaded){const [b0,b1]=carEnds(),top=loadHeight();if(top>t.limit&&b1>gx-.3&&b0<gx){const ch=G.car.ch,sh=(gx-.3-b1)*M;[ch,...G.car.wheels].forEach(b=>{Body.translate(b,{x:sh,y:0});Body.setVelocity(b,{x:Math.min(0,b.velocity.x),y:b.velocity.y})});if(!G.said.contTall){G.said.contTall=1;G.shake=.5;say('高さ制限','コンテナがトンネルに入りません',t.bypass?`コンテナを積んだトラックは背が高く、このトンネルを通れません。少し下がって、${TOUCH?'「奥」のボタン':'↑キー'}で奥の「${t.bypass}」へ入ります。`:'コンテナを積んだトラックは背が高く、このトンネルを通れません。分かれ道までもどれないので、ここでは別の道を選ぶ必要がありました。（もう一度走るときは、山をこえる道を選びます）',10)}}}}
   /* C2 集荷 */
   if(PICK.job.collect)for(const f of gimList(T,'collect')){const S=gimS(f),c=(f.x0+f.x1)/2;if(S.n===undefined)S.n=f.n||3;const C=G.car,b=C.C.bed,bx=(b.x0+b.x1)/2,ch=C.ch,ca=Math.cos(ch.angle),sa=Math.sin(ch.angle),bedX=ch.position.x/M+((bx-C.ccx)*ca);
     if(S.n>0&&Math.abs(bedX-c)<4.5&&Math.abs(vx)<.8){S.wt=(S.wt||0)+dt;if(S.wt>.8){S.wt=0;const room=PICK.n-G.cargo.filter(q=>!q.lost).length;if(room<=0){if(!S.full){S.full=1;say('集荷','荷台がいっぱいです',`これ以上は積めません。${PICK.job.to}へ運びます。`,6)}}else{gimLoadOne(f);S.n--;if(!G.said.collect){G.said.collect=1;say('集荷',PICK.job.name+'を積んでいます','止まっているあいだ、集荷台から1つずつ積みます。積むほど重くなり、坂や泥で進みにくくなります。',8)}if(G.spoilOn===undefined)G.spoilOn=1}}}else S.wt=0;
@@ -1523,8 +1658,11 @@ function gimDrawBack(ppm,SX,SY){const T=G.T,t=performance.now()/1000,vis=(a,b)=>
   for(const f of G.FY||[]){const S=ferryState(f);for(const [qx,near] of [[f.rv.x0-6,1],[f.rv.x1+6,0]]){if(!vis(qx-4,qx+4))continue;const y=heightAt(T,qx).y+.85,X=SX(qx),Y=SY(y);g.fillStyle='#8a6a4a';g.fillRect(X-ppm*1.4,Y-ppm*2.6,ppm*2.8,ppm*2.6);g.fillStyle='#6a4a32';g.beginPath();g.moveTo(X-ppm*1.8,Y-ppm*2.6);g.lineTo(X,Y-ppm*3.5);g.lineTo(X+ppm*1.8,Y-ppm*2.6);g.fill();
       g.fillStyle='rgba(16,20,27,.88)';g.fillRect(X-ppm*2.4,Y-ppm*5.2,ppm*4.8,ppm*1.4);g.fillStyle='#fff';g.font=`bold ${Math.max(10,ppm*.34)}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText('渡し船のりば',X,Y-ppm*4.7);g.fillStyle='#ffd28a';g.fillText(ferryText(f,near),X,Y-ppm*4.2);g.textAlign='left'}}
   /* 港のクレーン（奥のあし） */if(PICK.job.pack==='container'||STAGE.id==='as-china'){const cx=craneX();if(vis(cx-14,cx+14))drawCrane(ppm,SX,SY,cx,false)}
-  for(const t2 of T.tunnels||[])if(t2.limit){const gx=t2.x0-GIM.tunnel.gauge;if(!vis(gx-3,gx+3))continue;const y=heightAt(T,gx).y,X=SX(gx);g.fillStyle='#d8d8d2';g.fillRect(X-ppm*.15,SY(y+t2.limit+1.2),ppm*.3,ppm*(t2.limit+1.2));
-    for(let k=0;k<4;k++){g.fillStyle=k%2?'#f4f4f0':'#d8322a';g.fillRect(X-ppm*.15,SY(y+t2.limit+.24)+k*ppm*.06,ppm*.3,ppm*.06)}g.strokeStyle='#5a5a5a';g.lineWidth=1;g.beginPath();g.moveTo(X,SY(y+t2.limit+1.2));g.lineTo(X,SY(y+t2.limit+.24));g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(X,SY(y+t2.limit+2.1),ppm*.75,0,7);g.fill();g.strokeStyle='#d8322a';g.lineWidth=ppm*.16;g.stroke();g.fillStyle='#1e1f22';g.font=`bold ${Math.max(10,ppm*.42)}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText(t2.limit+'m',X,SY(y+t2.limit+2.1)+ppm*.15);g.textAlign='left'}}
+  for(const t2 of T.tunnels||[])if(t2.limit){const gx=t2.x0-GIM.tunnel.gauge;
+    if(t2.bypass&&loadHeight()>t2.limit){/* 迂回路の案内板（背の高い車のときだけ点滅する） */const bx=gx-GIM.tunnel.by+4,by=heightAt(T,bx).y,BX=SX(bx),on=(performance.now()/400|0)%2;g.fillStyle='#5a5a5a';g.fillRect(BX-ppm*.08,SY(by+3.2),ppm*.16,ppm*3.2);g.fillStyle=on?'#ffb000':'#9a6a00';g.beginPath();g.roundRect(BX-ppm*1.6,SY(by+4.6),ppm*3.2,ppm*1.5,ppm*.2);g.fill();g.fillStyle='#1e1f22';g.font=`bold ${Math.max(10,ppm*.45)}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText('↑ 迂回路',BX,SY(by+4.6)+ppm*.62);g.font=`${Math.max(9,ppm*.32)}px "BIZ UDPGothic",sans-serif`;g.fillText('高さ '+t2.limit+'m 以上',BX,SY(by+4.6)+ppm*1.2);g.textAlign='left'}
+    if(!vis(gx-3,gx+3))continue;const y=heightAt(T,gx).y,X=SX(gx);g.fillStyle='#d8d8d2';g.fillRect(X-ppm*.15,SY(y+t2.limit+1.2),ppm*.3,ppm*(t2.limit+1.2));
+    for(let k=0;k<4;k++){g.fillStyle=k%2?'#f4f4f0':'#d8322a';g.fillRect(X-ppm*.15,SY(y+t2.limit+.24)+k*ppm*.06,ppm*.3,ppm*.06)}g.strokeStyle='#5a5a5a';g.lineWidth=1;g.beginPath();g.moveTo(X,SY(y+t2.limit+1.2));g.lineTo(X,SY(y+t2.limit+.24));g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(X,SY(y+t2.limit+2.1),ppm*.75,0,7);g.fill();g.strokeStyle='#d8322a';g.lineWidth=ppm*.16;g.stroke();g.fillStyle='#1e1f22';g.font=`bold ${Math.max(10,ppm*.42)}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText(t2.limit+'m',X,SY(y+t2.limit+2.1)+ppm*.15);g.textAlign='left';
+}}
 function railWagons(S){const out=[],dur=2.4,gap=.95,el=S.T-S.t,n=Math.max(1,Math.floor((S.T-dur)/gap));for(let k=0;k<n;k++){const u=(el-k*gap)/dur;if(u<0||u>1)continue;out.push({k,z:u*2-1})}return out}
 function ferryText(f,near){const S=ferryState(f);if(near){if(S.st==='near')return S.hold?'乗りこむのを待っています':`出発まで あと ${Math.max(0,Math.ceil(S.t))} 秒`;if(S.st==='go')return '向こう岸へ向かっています';return `船がもどるまで あと ${Math.ceil(ferryBack(f,S))} 秒`}return S.st==='far'?'船が着いています':S.st==='go'?'船がこちらへ来ます':'船は向こう岸です'}
 /* 渡し船の絵。甲板の線（絵の上から72%）を f.top にそろえる。front＝車より手前（甲板より下の船体だけ） */
@@ -1620,11 +1758,13 @@ function drawTunnels(ppm,SX,SY){for(const t of G.T.tunnels||[]){const a=t.x0-TUN
   const gr=g.createLinearGradient(0,SY(yr(t.x0)+TUNNEL.mtn),0,SY(yr(t.x0)));gr.addColorStop(0,'#6f6a5e');gr.addColorStop(1,'#544f46');g.fillStyle=gr;g.fill();
   g.strokeStyle='#5f8a3a';g.lineWidth=ppm*.6;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(SX(x),SY(y)):g.moveTo(SX(x),SY(y)));g.stroke();/* 山の上の草 */
   for(let x=Math.ceil(a/6)*6;x<b;x+=6){const y=yr(x)+hh(x);if(hh(x)<4)continue;const hs=Math.abs(Math.sin(x*12.9)*437.5)%1;if(hs<.4)continue;g.fillStyle=hs<.7?'#4f7a34':'#3f6a2c';g.beginPath();g.ellipse(SX(x),SY(y+1.2),ppm*(1.2+hs),ppm*(1+hs*.6),0,0,7);g.fill()}/* 木 */
+  const byq=t.bypass?Math.max(0,Math.min(1,-G.lz)):0;if(byq>0){/* 迂回路：山の横を回る道（山の手前に、石をつんだ道の土台と白いさく） */g.globalAlpha=1-byq*.85}
   /* 中のかべと天井の明かり */g.beginPath();for(let x=t.x0;x<=t.x1;x+=1)g.lineTo(SX(x),SY(yr(x)+TUNNEL.h));for(let x=t.x1;x>=t.x0;x-=1)g.lineTo(SX(x),SY(yr(x)-.5));g.closePath();g.fillStyle='#2c2e33';g.fill();
   g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;for(let x=Math.ceil(t.x0/3)*3;x<t.x1;x+=3){g.beginPath();g.moveTo(SX(x),SY(yr(x)+TUNNEL.h));g.lineTo(SX(x),SY(yr(x)));g.stroke()}
   g.fillStyle='rgba(120,124,130,.5)';g.beginPath();for(let x=t.x0;x<=t.x1;x+=1)g.lineTo(SX(x),SY(yr(x)+1.2));for(let x=t.x1;x>=t.x0;x-=1)g.lineTo(SX(x),SY(yr(x)));g.closePath();g.fill();/* 下のかべ */
   for(let x=Math.ceil((t.x0+2)/TUNNEL.lamp)*TUNNEL.lamp;x<t.x1-1;x+=TUNNEL.lamp){const X=SX(x),Y=SY(yr(x)+TUNNEL.h-.35);const rg=g.createRadialGradient(X,Y,1,X,Y,ppm*3);rg.addColorStop(0,'rgba(255,210,120,.45)');rg.addColorStop(1,'rgba(255,210,120,0)');g.fillStyle=rg;g.fillRect(X-ppm*3,Y-ppm*3,ppm*6,ppm*6);g.fillStyle='#ffd27a';g.fillRect(X-ppm*.5,Y-ppm*.1,ppm,ppm*.22)}
-  /* 入口の枠（コンクリート） */for(const [x,dx] of [[t.x0,-1],[t.x1,1]]){const y=yr(x),X=SX(x),w=ppm*1.1;g.fillStyle='#b9b6ae';g.fillRect(dx<0?X-w:X,SY(y+TUNNEL.h+1.4),w,(TUNNEL.h+1.4)*ppm);g.fillStyle='#a19e96';g.fillRect(dx<0?X-w:X,SY(y+TUNNEL.h+1.4),w,ppm*.5);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(dx<0?X-ppm*.15:X,SY(y+TUNNEL.h),ppm*.15,TUNNEL.h*ppm)}}}
+  /* 入口の枠（コンクリート） */for(const [x,dx] of [[t.x0,-1],[t.x1,1]]){const y=yr(x),X=SX(x),w=ppm*1.1;g.fillStyle='#b9b6ae';g.fillRect(dx<0?X-w:X,SY(y+TUNNEL.h+1.4),w,(TUNNEL.h+1.4)*ppm);g.fillStyle='#a19e96';g.fillRect(dx<0?X-w:X,SY(y+TUNNEL.h+1.4),w,ppm*.5);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(dx<0?X-ppm*.15:X,SY(y+TUNNEL.h),ppm*.15,TUNNEL.h*ppm)}
+  g.globalAlpha=1;if(byq>0){g.globalAlpha=byq;g.strokeStyle='#8a8478';g.lineWidth=ppm*.5;g.beginPath();for(let x=t.x0-6;x<=t.x1+6;x+=1)x>t.x0-6?g.lineTo(SX(x),SY(yr(x)+.35)):g.moveTo(SX(x),SY(yr(x)+.35));g.stroke();g.strokeStyle='#f0f0ea';g.lineWidth=Math.max(1.5,ppm*.1);g.beginPath();for(let x=t.x0-6;x<=t.x1+6;x+=1)x>t.x0-6?g.lineTo(SX(x),SY(yr(x)+1.1)):g.moveTo(SX(x),SY(yr(x)+1.1));g.stroke();for(let x=Math.ceil(t.x0/3)*3-6;x<=t.x1+6;x+=3){g.beginPath();g.moveTo(SX(x),SY(yr(x)+.4));g.lineTo(SX(x),SY(yr(x)+1.1));g.stroke()}g.globalAlpha=1}}}
 function drawFalls(ppm,SX,SY){for(const f of G.falls||[]){const b=f.b;g.save();g.globalAlpha=1-Math.min(1,f.fade||0);g.translate(SX(b.position.x/M),SY(-b.position.y/M));g.fillStyle='#857a6c';g.beginPath();b.vertices.forEach((v,i)=>{const X=SX(v.x/M)-SX(b.position.x/M),Y=SY(-v.y/M)-SY(-b.position.y/M);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();g.fill();g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1.5;g.stroke();g.restore()}
   /* 落石の所を知らせる看板と、上から落ちる小石 */for(const z of G.T.falls||[]){const X=SX(z.x0-6);if(X<-60||X>W+60)continue;const y=heightAt(G.T,z.x0-6).y,Y=SY(y);g.fillStyle='#6b6258';g.fillRect(X-2,Y-ppm*2.2,4,ppm*2.2);g.fillStyle='#e8c23a';g.beginPath();g.moveTo(X,Y-ppm*3.4);g.lineTo(X+ppm*.75,Y-ppm*2.1);g.lineTo(X-ppm*.75,Y-ppm*2.1);g.closePath();g.fill();g.fillStyle='#2a2622';g.beginPath();g.arc(X,Y-ppm*2.5,ppm*.16,0,7);g.fill()}}
 function drawFire(ppm,SX,SY){if(!G.crash)return;const C=G.car,X=SX(C.ch.position.x/M),Y=SY(-C.ch.position.y/M),t=performance.now()/1000;
@@ -1682,7 +1822,7 @@ function step(dt){G.broken=G.dmg>=1||G.eng>=1||G.drvD>=1;const C=G.car,ch=C.ch,b
       if(dir<0){const top=5/(C.m.wr)/60,f=Math.max(0,1-Math.abs(om)/top);if(om>-top)w.torque=-C.C.torque*DRIVE.k*GR.torque*TR.tq[0]*f*(2/nd)*share;return}/* バックはギアに関係なく、ゆっくり */
       if(G.shiftT>0)return;/* ギアを切りかえているあいだは、力が伝わらない */
       const top=C.C.top*GR.top*TR.sp[G.gr-1]*(boost?BOOST.top:1)*(1-G.eng*.4)/(C.m.wr)/60,rf=Math.abs(om)/top,tc=rf<.2?.85+.75*rf:rf<.6?1:Math.max(0,1-(rf-.6)/.42);/* 回転数による力の出方：低すぎると弱く、赤い所の近くで弱くなる */
-      const wx=w.position.x/M,sfw=heightAt(G.T,wx).surf,dryK=(mudAt(G.T,wx)||sfw==='scree'||sfw==='snow'?1:sfw==='ice'?HARD.ice.tq:DRIVE.dry)*G.airK;
+      const wx=w.position.x/M,sfw=heightAt(G.T,wx).surf,dryK=(mudAt(G.T,wx)||sfw==='scree'||sfw==='snow'?1:sfw==='ice'?(STAGE.ice||HARD.ice).tq:DRIVE.dry)*G.airK;
       if(om>-top*.2)w.torque=dryK*C.C.torque*DRIVE.k*GR.torque*TR.tq[G.gr-1]*(boost?BOOST.torque:1)*tc*(1-G.eng*.55)*(1-G.drvD*.3)*(2/nd)*share});
     if(G.lock&&lockOK){const av=C.wheels.filter((w,i)=>drv[i]).reduce((a,w)=>a+w.angularVelocity,0)/nd;C.wheels.forEach((w,i)=>{if(drv[i])Body.setAngularVelocity(w,w.angularVelocity*.6+av*.4)})}/* デフロック：駆動する車輪が同じ速さで回る */
     G.fuel-=(G.fuelUse*Math.abs(vx)*dt*(gas?1:.2)+G.fuelUse*dt*.4)*(G.awd?1.15:1)*(G.gear==='low'?1.1:1)*(boost?BOOST.fuel:1)*(1+G.eng*.6)*(.7+.6*G.rpmF)}
@@ -1754,7 +1894,7 @@ function step(dt){G.broken=G.dmg>=1||G.eng>=1||G.drvD>=1;const C=G.car,ch=C.ch,b
   lessonStep(x,dt);
   /* 分かれ道 */
   if(!G.routeId&&STAGE.fork.routes.length===1&&x>G.T.forkX-70)chooseFork(STAGE.fork.routes[0].id);/* 道が1本だけなら、選ばずに進む */
-  if(!G.routeId&&x>G.T.forkX-70){if(!G.atFork){G.atFork=true;showFork();$('card2').style.display='none';cardT=0}if(x>G.T.forkX-2)chooseFork('long')}
+  if(!G.routeId&&x>G.T.forkX-70){if(!G.atFork){G.atFork=true;showFork();$('card2').style.display='none';cardT=0}if(x>G.T.forkX-2)chooseFork(STAGE.fork.routes[0].id)}
   /* 地点・見どころ・頼まれごと */
   for(const s of STAGE.sights){const p=G.T.places.find(q=>q.name===s.at);if(!p||G.noted.has(s.name))continue;if(Math.abs(p.x-x)<14){G.noted.add(s.name);if(!SV.notes.includes(s.name)){SV.notes.push(s.name);saveSV()}say(`地理ノート　${G.noted.size}／${STAGE.sights.length}`,s.name,s.text,10)}}
   STAGE.people.forEach((q,i)=>{const p=G.T.places.find(r=>r.name===q.at),t=G.T.places.find(r=>r.name===q.to);if(G.help===i&&t&&Math.abs(t.x-x)<12&&Math.abs(vx)<1.2){G.help=-2;(G.leave=G.leave||{})['to'+i]={x:t.x+3,t:G.t};if(!SV.help.includes(i)){SV.help.push(i);saveSV()}talk(`<span class="area">${q.to}</span><h2>「${q.item}」を届けました</h2><p>${q.thanks}</p><p class="note">お礼 ${RULE.helpPay} ドル</p>`,[['運転にもどる']]);G.helpPaid=RULE.helpPay}
@@ -1922,7 +2062,7 @@ const LC=document.createElement('canvas'),LX=LC.getContext('2d');/* 夜の暗さ
 const TEX={ground:2.2,soil:1.6};
 /* 手前の地面の色と植生。景色（中景の種類）ごとに、草の色（tint＝色、a＝どれだけ色をつけるか）と、手前に置く物（tea＝茶畑と働く人）を決める
    LAYER：道より手前の地面を何段に分けるか。d＝道からの深さ（m）、f＝近さ（大きいほど手前。大きく、速く動く）、dark＝暗さ */
-const GROUNDC={eu_ind:{tint:'#7a8a62',a:.5},eu_farm:{tint:'#5f9a44',a:.6,eufield:true},eu_river:{tint:'#5f9a4a',a:.6,eufield:true},eu_port:{tint:'#8a8a82',a:.5},fr_wheat:{tint:'#9a9a4a',a:.55,frwheat:true},fr_sun:{tint:'#7a9a3a',a:.55,frsun:true},fr_canal:{tint:'#5f9a4a',a:.6,frcanal:true},fr_town:{tint:'#8a8a78',a:.5},es_olive:{tint:'#b09a68',a:.6,esolive:true},es_green:{tint:'#b0a888',a:.55,esgreen:true},no_fjord:{tint:'#4f7a4a',a:.6,nopine:true},no_mount:{tint:'#6a7a6a',a:.55,nopine:true},/* ヨーロッパ州 */in_tea:{tint:'#5f9a3c',a:.6,tea:true},in_town:{tint:'#9a8a6a',a:.45},in_river:{tint:'#a89a74',a:.5,sandbar:true},in_forest:{tint:'#3f7a36',a:.6,jungle:true},my_kampung:{tint:'#7a9a4a',a:.5,kampung:true},my_palm:{tint:'#5a8a3a',a:.6,palm:true},my_mill:{tint:'#8a8a72',a:.5},my_rain:{tint:'#3a7032',a:.65,jungle:true},np_terrace:{tint:'#7a8a4a',a:.55,npterr:true},np_gorge:{tint:'#8a8070',a:.55},np_high:{tint:'#9a9080',a:.55,nphigh:true},cn_farm:{tint:'#6f9a52',a:.55,cnfarm:true},cn_city:{tint:'#8a8a78',a:.5,cncity:true},cn_ind:{tint:'#8a8f80',a:.5,cnind:true},cn_port:{tint:'#8a8a82',a:.5,cnport:true},port:{tint:'#7d8f6a',a:.45,port:true},terrace:{tint:'#5f8f3f',a:.6,mikan:true},forest:{tint:'#3f6a36',a:.65,forest:true},savanna:{tint:'#b39a62',a:0},poles:{tint:'#b39a62',a:0},highland:{tint:'#4f8f3c',a:.6,tea:true},river:{tint:'#6c9a42',a:.5},cliff:{tint:'#8d877c',a:.55}};
+const GROUNDC={eu_ind:{tint:'#7a8a62',a:.5},eu_farm:{tint:'#5f9a44',a:.6,eufield:true},eu_river:{tint:'#5f9a4a',a:.6,eufield:true},eu_port:{tint:'#8a8a82',a:.5},fr_wheat:{tint:'#9a9a4a',a:.55,frwheat:true},fr_sun:{tint:'#7a9a3a',a:.55,frsun:true},fr_canal:{tint:'#5f9a4a',a:.6,frcanal:true},fr_town:{tint:'#8a8a78',a:.5},es_olive:{tint:'#b09a68',a:.6,esolive:true},es_green:{tint:'#b0a888',a:.55,esgreen:true},no_fjord:{tint:'#4f7a4a',a:.6,nopine:true},no_mount:{tint:'#6a7a6a',a:.55,nopine:true},pl_apple:{tint:'#5f9a44',a:.6,plapple:true},pl_farm:{tint:'#6f9a4a',a:.6,eufield:true},pl_ind:{tint:'#8a8a80',a:.5},ru_river:{tint:'#e4eaee',a:.75,rutaiga:true},ru_taiga:{tint:'#e4eaee',a:.75,rutaiga:true},ru_oil:{tint:'#e4eaee',a:.75,rutaiga:true},ru_town:{tint:'#e4eaee',a:.75},/* ヨーロッパ州 */in_tea:{tint:'#5f9a3c',a:.6,tea:true},in_town:{tint:'#9a8a6a',a:.45},in_river:{tint:'#a89a74',a:.5,sandbar:true},in_forest:{tint:'#3f7a36',a:.6,jungle:true},my_kampung:{tint:'#7a9a4a',a:.5,kampung:true},my_palm:{tint:'#5a8a3a',a:.6,palm:true},my_mill:{tint:'#8a8a72',a:.5},my_rain:{tint:'#3a7032',a:.65,jungle:true},np_terrace:{tint:'#7a8a4a',a:.55,npterr:true},np_gorge:{tint:'#8a8070',a:.55},np_high:{tint:'#9a9080',a:.55,nphigh:true},cn_farm:{tint:'#6f9a52',a:.55,cnfarm:true},cn_city:{tint:'#8a8a78',a:.5,cncity:true},cn_ind:{tint:'#8a8f80',a:.5,cnind:true},cn_port:{tint:'#8a8a82',a:.5,cnport:true},port:{tint:'#7d8f6a',a:.45,port:true},terrace:{tint:'#5f8f3f',a:.6,mikan:true},forest:{tint:'#3f6a36',a:.65,forest:true},savanna:{tint:'#b39a62',a:0},poles:{tint:'#b39a62',a:0},highland:{tint:'#4f8f3c',a:.6,tea:true},river:{tint:'#6c9a42',a:.5},cliff:{tint:'#8d877c',a:.55}};
 const LAYER=[{d:2.3,f:1,dark:.08}];/* f＝手前の層の動く速さ（道と同じ＝1。1より大きくすると道より速く動き、上に乗った物がすべって見える） */
 const VILL={every:7,walk:.45,range:3};/* 茶畑で働く人。every＝何 m ごとにいるか（だいたい）、walk＝歩く速さ（m/秒）、range＝行き来する広さ（m） */
 function tile(im,n){const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(im,0,0,n,n);return c}
@@ -2036,9 +2176,9 @@ function drawJpMid(S,hill,mk,ppm,NT){const tt=performance.now()/1000,wx=i=>(i-W/
   /* 養殖いかだと浮き */const st=14;for(let c=Math.floor(wx(0)/st)-1;c<=Math.ceil(wx(W)/st)+1;c++){const hs=Math.abs(Math.sin(c*41.7)*1931.1)%1;if(hs<.35)continue;const cx=W/2+(c*st-G.cam.x*mk)*ppm,y=wy+5+hs*10;g.fillStyle=NT?'#2a3442':'#6a6f72';for(let k=0;k<3;k++)g.fillRect(cx+k*ppm*1.3,y,ppm*1.1,2);g.fillStyle=NT?'#3a4452':'#f4f1e8';for(let k=0;k<4;k++){g.beginPath();g.arc(cx+k*ppm*1.3-1,y,1.8,0,7);g.fill()}}}
 /* 日本の建物：3Dモデルを正面から写した絵（img/jp_○○.webp）。JPB＝建物のはば（m） */
 /* JPBH：絵のない建物（プログラムでかく）の高さ（m）。夜に暗くする範囲に使う */
-const JPBH={euFactory:9,euWind:0,euBorder:5,euWare:7,euCrane:19,euBarn:8,euSilo:11.5,euFarmhouse:7.5,euHangar:13.5,euTown:9.5,esMill:7,esCortijo:5.5,esWhite:6.5,esChurch:15,esGreen:4,noSaw:8.5,noHouse:8,noHouse2:8,noPower:6,noFarm:5.5};
-const JPB={senka:18,house:8,fhouse:7,shed:6,cnShop:9,cnHouse:6,cnFactory:18,cnOffice:8,inFactory:18,inHouse:7,inStation:12,myHouse:7*.84/.84,myHouse2:6.2,myHouse3:5,myHouse4:7.6,myHouse5:6.8,myHouse6:5.8,myHouse7:6.6,myMill:20,myShop:14,npHouse:6.5,npHouse2:7.4,npHouse3:9.6,npHouse4:10,npHouse5:6,npHouse6:9,npHouse7:9,npStupa:4.5,npLodge:8,npShrine:5,euFactory:20,euWind:2,euBorder:4,euWare:14,euCrane:12,euBarn:12,euSilo:10,euFarmhouse:9,euHangar:26,euTown:10,esMill:14,esCortijo:10,esWhite:7,esChurch:8,esGreen:17,noSaw:14,noHouse:8,noHouse2:8,noPower:10,noFarm:7};
-function drawJpBuilding(kind,bx,by,ppm,SX,SY){const X=SX(bx),Y=SY(by),s=ppm,im=IMG['jp_'+kind];if(/^(eu|es|no)[A-Z]/.test(kind)&&!im)return drawEuBuilding(kind,X,Y,s);if(/^(cn|in|my|np)[A-Z]/.test(kind)&&!im)return /^cn/.test(kind)?drawCnBuilding(kind,X,Y,s):drawAsBuilding(kind,X,Y,s);if(im){const w=JPB[kind]*s,h=w*im.height/im.width;g.drawImage(im,X-w/2,Y-h+s*.15,w,h);if(kind==='senka'){g.fillStyle='rgba(255,255,255,.92)';g.fillRect(X-s*2.6,Y-h+s*.35,s*5.2,s*.95);g.fillStyle='#2f6f3a';g.font=`bold ${s*.72}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText('みかん選果場',X,Y-h+s*1.05);g.textAlign='left'}return}
+const JPBH={euFactory:9,euWind:0,euBorder:5,euWare:7,euCrane:19,euBarn:8,euSilo:11.5,euFarmhouse:7.5,euHangar:13.5,euTown:9.5,esMill:7,esCortijo:5.5,esWhite:6.5,esChurch:15,esGreen:4,noSaw:8.5,noHouse:8,noHouse2:8,noPower:6,noFarm:5.5,plStore:7,plHouse:7.5,plChurch:16,plBlock:15,plBorder:5,ruIzba:6.5,ruChurch:14,ruBlock:15,ruPipe:3,ruPump:6,ruRig:24,ruTank:10};
+const JPB={senka:18,house:8,fhouse:7,shed:6,cnShop:9,cnHouse:6,cnFactory:18,cnOffice:8,inFactory:18,inHouse:7,inStation:12,myHouse:7*.84/.84,myHouse2:6.2,myHouse3:5,myHouse4:7.6,myHouse5:6.8,myHouse6:5.8,myHouse7:6.6,myMill:20,myShop:14,npHouse:6.5,npHouse2:7.4,npHouse3:9.6,npHouse4:10,npHouse5:6,npHouse6:9,npHouse7:9,npStupa:4.5,npLodge:8,npShrine:5,euFactory:20,euWind:2,euBorder:4,euWare:14,euCrane:12,euBarn:12,euSilo:10,euFarmhouse:9,euHangar:26,euTown:10,esMill:14,esCortijo:10,esWhite:7,esChurch:8,esGreen:17,noSaw:14,noHouse:8,noHouse2:8,noPower:10,noFarm:7,plStore:16,plHouse:9,plChurch:10,plBlock:24,plBorder:4,ruIzba:8,ruChurch:10,ruBlock:24,ruPipe:26,ruPump:8,ruRig:8,ruTank:12};
+function drawJpBuilding(kind,bx,by,ppm,SX,SY){const X=SX(bx),Y=SY(by),s=ppm,im=IMG['jp_'+kind];if(/^(eu|es|no|pl|ru)[A-Z]/.test(kind)&&!im)return drawEuBuilding(kind,X,Y,s);if(/^(cn|in|my|np)[A-Z]/.test(kind)&&!im)return /^cn/.test(kind)?drawCnBuilding(kind,X,Y,s):drawAsBuilding(kind,X,Y,s);if(im){const w=JPB[kind]*s,h=w*im.height/im.width;g.drawImage(im,X-w/2,Y-h+s*.15,w,h);if(kind==='senka'){g.fillStyle='rgba(255,255,255,.92)';g.fillRect(X-s*2.6,Y-h+s*.35,s*5.2,s*.95);g.fillStyle='#2f6f3a';g.font=`bold ${s*.72}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText('みかん選果場',X,Y-h+s*1.05);g.textAlign='left'}return}
   if(kind==='senka'){const w=16*s,h=5.5*s;g.fillStyle='#dcdad2';g.fillRect(X-w/2,Y-h,w,h);g.fillStyle='#6a7680';g.beginPath();g.moveTo(X-w/2-s*.4,Y-h);g.lineTo(X,Y-h-s*1.6);g.lineTo(X+w/2+s*.4,Y-h);g.closePath();g.fill();g.fillStyle='#4a525a';for(let k=0;k<3;k++)g.fillRect(X-w/2+s*(1.5+k*4.6),Y-s*3.6,s*3.4,s*3.6);g.fillStyle='#e8862a';for(let k=0;k<6;k++)g.fillRect(X-w/2+s*(1.7+k*.55),Y-s*.55,s*.5,s*.4);g.fillStyle='#fff';g.fillRect(X-s*3,Y-h+s*.5,s*6,s*1.1);g.fillStyle='#2f6f3a';g.font=`bold ${s*.8}px "BIZ UDPGothic",sans-serif`;g.textAlign='center';g.fillText('みかん選果場',X,Y-h+s*1.33);g.textAlign='left';return}
   if(kind==='house'){const w=7*s,h=3.2*s;g.fillStyle='#ece7da';g.fillRect(X-w/2,Y-h,w,h);g.fillStyle='#5d636b';g.beginPath();g.moveTo(X-w/2-s*.6,Y-h);g.lineTo(X-w/2+s*1.2,Y-h-s*1.9);g.lineTo(X+w/2-s*1.2,Y-h-s*1.9);g.lineTo(X+w/2+s*.6,Y-h);g.closePath();g.fill();g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.moveTo(X-w/2+s*(.6-k*.1),Y-h-s*k*.45);g.lineTo(X+w/2-s*(.6-k*.1),Y-h-s*k*.45);g.stroke()}g.fillStyle='#8a6a48';g.fillRect(X-s*.6,Y-s*2,s*1.2,s*2);g.fillStyle='#a9c4d4';g.fillRect(X-w/2+s*.8,Y-s*2.3,s*1.6,s*1);g.fillRect(X+w/2-s*2.4,Y-s*2.3,s*1.6,s*1);return}
   if(kind==='shed'){const w=5*s,h=2.6*s;g.fillStyle='#8a8f94';g.fillRect(X-w/2,Y-h,w,h);g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=1;for(let k=1;k<10;k++){g.beginPath();g.moveTo(X-w/2+k*w/10,Y-h);g.lineTo(X-w/2+k*w/10,Y);g.stroke()}g.fillStyle='#5c6168';g.beginPath();g.moveTo(X-w/2-s*.3,Y-h);g.lineTo(X+w/2+s*.3,Y-h-s*.6);g.lineTo(X+w/2+s*.3,Y-h);g.closePath();g.fill();g.fillStyle='#e8862a';for(let r=0;r<2;r++)for(let k=0;k<3;k++)g.fillRect(X+w/2+s*(.4+k*.5),Y-s*(.4+r*.38),s*.46,s*.34);return}}
@@ -2111,7 +2251,7 @@ const MYFGH={k:.9,dy:3.2};
 function drawEuBuilding(kind,X,Y,s){const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},wins=(x,y,w,h,cw,ch,c)=>{g.fillStyle=c||'#4a5a6a';for(let r=y+s*.6;r<y+h-s*.9;r+=ch)for(let q=x+s*.5;q<x+w-s*.6;q+=cw)g.fillRect(q,r,s*.7,s*.8)},roof=(x,w,y,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x-s*.4,y);g.lineTo(x+w/2,y-h);g.lineTo(x+w+s*.4,y);g.closePath();g.fill()},tt=performance.now()/1000,NT=G&&G.night;
   if(kind==='euFactory'){/* 工場：のこぎり屋根と煙突 */const w=20*s,h=6*s;box(X-w/2,Y-h,w,h,'#c8ccd0');g.fillStyle='#7a8a9a';for(let i=0;i<6;i++){const x0=X-w/2+i*w/6;g.beginPath();g.moveTo(x0,Y-h);g.lineTo(x0,Y-h-2*s);g.lineTo(x0+w/6,Y-h);g.fill()}wins(X-w/2,Y-h+s,w,h-s,1.6*s,2*s,'#4a5a6a');box(X+w/2-3*s,Y-h-8*s,1.1*s,8*s,'#9a5a44');box(X+w/2-3.1*s,Y-h-7*s,1.3*s,.4*s,'#e8e8e8');return}
   if(kind==='euWind'){/* 風力発電の風車（羽根が回る） */const H=24*s,hx=X,hy=Y-H;g.fillStyle='#e8ecef';g.beginPath();g.moveTo(X-.6*s,Y);g.lineTo(X-.25*s,hy);g.lineTo(X+.25*s,hy);g.lineTo(X+.6*s,Y);g.fill();g.fillStyle='#dfe3e6';g.fillRect(hx-.5*s,hy-.5*s,1.6*s,1*s);const an=tt*(G&&G.wind?2.2:1.1);for(let b=0;b<3;b++){const a=an+b*Math.PI*2/3;g.save();g.translate(hx,hy);g.rotate(a);g.beginPath();g.moveTo(0,-.25*s);g.lineTo(11*s,-.1*s);g.lineTo(11*s,.1*s);g.lineTo(0,.35*s);g.fill();g.restore()}g.fillStyle='#c8ccd0';g.beginPath();g.arc(hx,hy,.45*s,0,7);g.fill();return}
-  if(kind==='euBorder'){/* 国境の看板（EU の旗と国の名前）。止まらずに通れる */box(X-.1*s,Y-3*s,.2*s,3*s,'#8a9096');box(X+2.4*s,Y-3*s,.2*s,3*s,'#8a9096');box(X-.6*s,Y-4.6*s,3.8*s,2.2*s,'#1f4fa8');g.fillStyle='#f5c400';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.beginPath();g.arc(X+.4*s+Math.cos(a)*.6*s,Y-3.5*s+Math.sin(a)*.6*s,.08*s,0,7);g.fill()}g.fillStyle='#fff';g.font=`bold ${Math.max(9,s*.55)}px "BIZ UDPGothic",sans-serif`;g.fillText('Nederland',X+1.2*s,Y-3.3*s);return}
+  if(kind==='euBorder'||kind==='plBorder'){/* 国境の看板（EU の旗と国の名前）。止まらずに通れる */box(X-.1*s,Y-3*s,.2*s,3*s,'#8a9096');box(X+2.4*s,Y-3*s,.2*s,3*s,'#8a9096');box(X-.6*s,Y-4.6*s,3.8*s,2.2*s,'#1f4fa8');g.fillStyle='#f5c400';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.beginPath();g.arc(X+.4*s+Math.cos(a)*.6*s,Y-3.5*s+Math.sin(a)*.6*s,.08*s,0,7);g.fill()}g.fillStyle='#fff';g.font=`bold ${Math.max(9,s*.55)}px "BIZ UDPGothic",sans-serif`;g.fillText(kind==='plBorder'?'Deutschland':'Nederland',X+1.2*s,Y-3.3*s);return}
   if(kind==='euWare'){/* 倉庫 */const w=14*s,h=6*s;box(X-w/2,Y-h,w,h,'#b8c0c8');g.fillStyle='rgba(0,0,0,.1)';for(let i=0;i<28;i++)g.fillRect(X-w/2+i*w/28,Y-h,1,h);box(X-w/2,Y-h-.6*s,w,.6*s,'#5a6a7a');for(let i=0;i<3;i++)box(X-w/2+s*(1.5+i*4.4),Y-3.6*s,3*s,3.6*s,'#7a8490');return}
   if(kind==='euCrane'){/* コンテナを積むクレーン */g.strokeStyle='#d8462a';g.lineWidth=s*.5;g.beginPath();g.moveTo(X-4*s,Y);g.lineTo(X-4*s,Y-16*s);g.moveTo(X+4*s,Y);g.lineTo(X+4*s,Y-16*s);g.moveTo(X-10*s,Y-16*s);g.lineTo(X+16*s,Y-16*s);g.moveTo(X-4*s,Y-8*s);g.lineTo(X+4*s,Y-8*s);g.stroke();box(X-2*s,Y-18*s,4*s,2*s,'#d8462a');const cc=['#c8432b','#2f6fb0','#2e8b6a','#d9a62b'];for(let i=0;i<4;i++)box(X+6*s+(i%2)*6.2*s,Y-(1+Math.floor(i/2))*2.6*s,6*s,2.5*s,cc[i]);return}
   if(kind==='euBarn'){/* 農家の倉庫（大きな屋根の納屋） */const w=12*s,h=5*s;box(X-w/2,Y-h,w,h,'#a8a090');roof(X-w/2,w,Y-h,3*s,'#7a4a3a');box(X-2*s,Y-4*s,4*s,4*s,'#6a5a4a');return}
@@ -2123,11 +2263,34 @@ function drawEuBuilding(kind,X,Y,s){const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fill
   if(kind==='esCortijo'||kind==='esWhite'){/* 白いかべの家（強い日ざしをはね返す） */const w=(kind==='esWhite'?7:10)*s,h=(kind==='esWhite'?5.5:4.5)*s;box(X-w/2,Y-h,w,h,'#f6f4ee');g.fillStyle='#c06a3a';g.fillRect(X-w/2-.3*s,Y-h-.8*s,w+.6*s,.8*s);g.fillStyle='#3a5a8a';for(let q=X-w/2+s;q<X+w/2-s;q+=2.4*s)g.fillRect(q,Y-h+1.2*s,.9*s,1.1*s);box(X-.6*s,Y-2.2*s,1.2*s,2.2*s,'#6a4a2a');g.fillStyle='#c8432b';g.beginPath();g.arc(X+w/2-1.5*s,Y-h+1.7*s,.35*s,0,7);g.fill();return}
   if(kind==='esChurch'){/* 村の教会（鐘の塔） */const w=8*s,h=6*s;box(X-w/2,Y-h,w,h,'#f2eee4');roof(X-w/2,w,Y-h,2*s,'#c06a3a');box(X+w/2-3*s,Y-h-7*s,3*s,7*s,'#efe9dc');g.fillStyle='#3a3a3a';g.beginPath();g.arc(X+w/2-1.5*s,Y-h-4.8*s,.6*s,Math.PI,0);g.fill();roof(X+w/2-3*s,3*s,Y-h-7*s,2*s,'#c06a3a');return}
   if(kind==='esGreen'){/* ビニールハウス（白い屋根がならぶ） */for(let i=0;i<4;i++){const x=X-8*s+i*4.2*s;g.fillStyle='rgba(240,242,240,.92)';g.beginPath();g.moveTo(x,Y);g.lineTo(x,Y-2.4*s);g.quadraticCurveTo(x+2*s,Y-4*s,x+4*s,Y-2.4*s);g.lineTo(x+4*s,Y);g.fill();g.strokeStyle='rgba(120,130,130,.5)';g.lineWidth=1;g.stroke()}return}
+  /* ポーランド */
+  if(kind==='plStore'){/* 果樹園の冷蔵倉庫（りんごを冷やしてたくわえる）と木箱の山 */const w=12*s,h=6*s;box(X-w/2,Y-h,w,h,'#dfe2e4');g.fillStyle='rgba(0,0,0,.08)';for(let i=0;i<24;i++)g.fillRect(X-w/2+i*w/24,Y-h,1,h);box(X-w/2,Y-h-.5*s,w,.5*s,'#5a6a7a');box(X-2*s,Y-4*s,4*s,4*s,'#8a949c');for(let r=0;r<3;r++)for(let c=0;c<3;c++)box(X+w/2+s+c*1.3*s,Y-(r+1)*1*s,1.2*s,.95*s,'#b8925a');g.fillStyle='#c8302a';for(let c=0;c<3;c++)g.fillRect(X+w/2+s+c*1.3*s+.15*s,Y-3*s-.15*s,.9*s,.2*s);return}
+  if(kind==='plHouse'){/* 村の家（しっくいのかべと急な屋根） */const w=8*s,h=4.4*s;box(X-w/2,Y-h,w,h,'#e8dcc4');g.fillStyle=NT?'#f0c070':'#3a4a5a';for(let q=X-w/2+1.2*s;q<X+w/2-s;q+=2.6*s)g.fillRect(q,Y-h+1.2*s,1*s,1.3*s);roof(X-w/2,w,Y-h,3.2*s,'#8a3a2a');return}
+  if(kind==='plChurch'){/* 村のカトリックの教会（れんがの塔） */const w=10*s,h=7*s;box(X-w/2,Y-h,w,h,'#b8644a');roof(X-w/2,w,Y-h,3.4*s,'#3a4a44');box(X-w/2,Y-h-9*s,3.2*s,9*s+h,'#b05e44');g.fillStyle='#3a4a44';g.beginPath();g.moveTo(X-w/2-.2*s,Y-h-9*s);g.lineTo(X-w/2+1.6*s,Y-h-13*s);g.lineTo(X-w/2+3.4*s,Y-h-9*s);g.fill();g.fillStyle='#e8e0c8';g.fillRect(X-w/2+1.5*s,Y-h-13.8*s,.2*s,1*s);g.fillRect(X-w/2+1.2*s,Y-h-13.5*s,.8*s,.2*s);g.fillStyle='#3a2a2a';for(let q=X-w/2+4.4*s;q<X+w/2-s;q+=2.2*s){g.beginPath();g.arc(q+.5*s,Y-h+2.4*s,.5*s,Math.PI,0);g.fill();g.fillRect(q,Y-h+2.4*s,s,1.8*s)}return}
+  if(kind==='plBlock'||kind==='ruBlock'){/* 集合住宅（社会主義の時代に多く建てられた、同じ形の高い建物）。ロシアは永久凍土なので柱の上に建てる */const w=22*s,h=13*s,up=kind==='ruBlock'?1.6*s:0;if(up){g.fillStyle='#5a5e62';for(let q=X-w/2+s;q<X+w/2;q+=3*s)g.fillRect(q,Y-up,.5*s,up)}box(X-w/2,Y-h-up,w,h,kind==='ruBlock'?'#c8c0b0':'#d0ccc4');g.fillStyle='rgba(0,0,0,.08)';for(let r=0;r<5;r++)g.fillRect(X-w/2,Y-up-h+r*2.6*s,w,1);g.fillStyle=NT?'#f0c070':'#4a5868';for(let r=0;r<5;r++)for(let q=X-w/2+.8*s;q<X+w/2-s;q+=2*s){if(NT&&Math.sin(q*1.7+r*3)>.2)continue;g.fillRect(q,Y-up-h+r*2.6*s+.8*s,1*s,1.2*s)}box(X-w/2-.2*s,Y-up-h-.4*s,w+.4*s,.4*s,'#6a6e72');return}
+  /* ロシア */
+  if(kind==='ruIzba'){/* 丸太の家（イズバ）。窓に白いかざりのわく */const w=8*s,h=4*s,up=.8*s;box(X-w/2,Y-up,w,up,'#5a5048');box(X-w/2,Y-h-up,w,h,'#7a5434');g.fillStyle='rgba(30,20,10,.35)';for(let r=1;r<8;r++)g.fillRect(X-w/2,Y-up-r*h/8,w,1);for(const q of [X-2.4*s,X+1.2*s]){box(q-.2*s,Y-up-h+1*s,1.6*s,1.8*s,'#e8e4dc');box(q,Y-up-h+1.2*s,1.2*s,1.4*s,NT?'#f0c070':'#2a3440')}roof(X-w/2,w,Y-up-h,2.6*s,'#4a5a4a');if(G&&G.snowfall!==false){g.fillStyle='rgba(248,250,252,.9)';g.beginPath();g.moveTo(X-w/2-.4*s,Y-up-h);g.lineTo(X,Y-up-h-2.6*s);g.lineTo(X+w/2+.4*s,Y-up-h);g.lineTo(X+w/2,Y-up-h+.2*s);g.lineTo(X,Y-up-h-2.2*s);g.lineTo(X-w/2,Y-up-h+.2*s);g.fill()}return}
+  if(kind==='ruChurch'){/* 正教会の教会（たまねぎ形の屋根） */const w=9*s,h=7*s;box(X-w/2,Y-h,w,h,'#ece6da');box(X-1.6*s,Y-h-4*s,3.2*s,4*s,'#ece6da');g.fillStyle='#2f6fa8';g.beginPath();g.moveTo(X-1.8*s,Y-h-4*s);g.bezierCurveTo(X-2.4*s,Y-h-6*s,X-.4*s,Y-h-6.6*s,X,Y-h-8*s);g.bezierCurveTo(X+.4*s,Y-h-6.6*s,X+2.4*s,Y-h-6*s,X+1.8*s,Y-h-4*s);g.fill();g.fillStyle='#d8b040';g.fillRect(X-.08*s,Y-h-9.4*s,.16*s,1.5*s);g.fillRect(X-.5*s,Y-h-9*s,1*s,.14*s);g.fillStyle='#3a3a40';for(let q=X-w/2+1.2*s;q<X+w/2-s;q+=2.4*s){g.beginPath();g.arc(q+.5*s,Y-h+2.2*s,.5*s,Math.PI,0);g.fill();g.fillRect(q,Y-h+2.2*s,s,1.6*s)}return}
+  if(kind==='ruPipe'){/* パイプライン（永久凍土をとかさないように、柱の上にのせる） */const w=26*s,y=Y-2.2*s;g.fillStyle='#5a5e62';for(let q=X-w/2;q<=X+w/2;q+=4*s){g.fillRect(q-.15*s,y,.3*s,Y-y);g.fillRect(q-.8*s,y+.2*s,1.6*s,.25*s)}g.fillStyle='#a8aca8';g.fillRect(X-w/2-2*s,y-1.2*s,w+4*s,1.2*s);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(X-w/2-2*s,y-1.1*s,w+4*s,.25*s);return}
+  if(kind==='ruPump'){/* 石油をくみ上げるポンプ（うなずくように動く） */const a=Math.sin(tt*1.4)*.28,px=X,py=Y-4*s;box(X-3*s,Y-.5*s,7*s,.5*s,'#5a5e62');g.strokeStyle='#4a4e52';g.lineWidth=s*.35;g.beginPath();g.moveTo(X-1.2*s,Y-.5*s);g.lineTo(px,py);g.lineTo(X+1.2*s,Y-.5*s);g.stroke();g.save();g.translate(px,py);g.rotate(a);g.fillStyle='#c8a020';g.fillRect(-4*s,-.35*s,7*s,.7*s);g.fillStyle='#3a3e42';g.beginPath();g.moveTo(-4*s,-.8*s);g.quadraticCurveTo(-5.4*s,0,-4*s,.8*s);g.fill();g.restore();g.strokeStyle='#2a2a2a';g.lineWidth=Math.max(1,s*.08);const hx=px-4.8*s*Math.cos(a),hy=py-4.8*s*Math.sin(a);g.beginPath();g.moveTo(hx,hy);g.lineTo(X-4.8*s,Y-.5*s);g.stroke();box(X+2*s,Y-2*s,1.8*s,1.5*s,'#7a7e82');return}
+  if(kind==='ruRig'){/* 油井をほるやぐら */g.strokeStyle='#b8402a';g.lineWidth=s*.3;g.beginPath();g.moveTo(X-3*s,Y-2*s);g.lineTo(X-.4*s,Y-24*s);g.lineTo(X+.4*s,Y-24*s);g.lineTo(X+3*s,Y-2*s);for(let k=1;k<7;k++){const y=Y-2*s-k*3.1*s,f=1-k/7.5;g.moveTo(X-3*s*f,y);g.lineTo(X+3*s*f,y)}g.stroke();box(X-4*s,Y-2*s,8*s,2*s,'#8a9096');box(X+4*s,Y-3.4*s,4*s,3.4*s,'#5a7a8a');return}
+  if(kind==='ruTank'){/* 石油のタンク */for(let i=0;i<2;i++){const x=X-6*s+i*6.4*s;box(x,Y-8*s,5.6*s,8*s,'#e4e4e0');g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x+4*s,Y-8*s,1.6*s,8*s);box(x-.1*s,Y-8.4*s,5.8*s,.4*s,'#9aa0a4')}return}
   if(kind==='noSaw'){/* 製材所（赤い木の建物と、積んだ板） */const w=14*s,h=6*s;box(X-w/2,Y-h,w,h,'#9a3a2a');g.fillStyle='rgba(0,0,0,.15)';for(let i=0;i<20;i++)g.fillRect(X-w/2+i*w/20,Y-h,1,h);roof(X-w/2,w,Y-h,2.2*s,'#3a3a3a');for(let r=0;r<4;r++)box(X+w/2+s,Y-(r+1)*.6*s,6*s,.55*s,r%2?'#d8b886':'#c8a876');return}
   if(kind==='noHouse'||kind==='noHouse2'){/* 木の家（赤や白や黄色にぬった板のかべ、急な屋根） */const w=8*s,h=4.6*s,c=kind==='noHouse'?'#a8342a':'#efe6c8';box(X-w/2,Y-h,w,h,c);g.fillStyle='rgba(0,0,0,.12)';for(let i=0;i<16;i++)g.fillRect(X-w/2+i*w/16,Y-h,1,h);g.fillStyle='#f4f4f0';for(let q=X-w/2+s;q<X+w/2-s;q+=2.6*s){g.fillRect(q-.1*s,Y-h+1*s,1.1*s,1.3*s)}g.fillStyle=NT?'#f0c070':'#3a4a5a';for(let q=X-w/2+s;q<X+w/2-s;q+=2.6*s)g.fillRect(q,Y-h+1.1*s,.9*s,1.1*s);roof(X-w/2,w,Y-h,3*s,'#3a3d40');return}
   if(kind==='noPower'){/* 水力発電所（山からの太い水道管） */const w=10*s,h=5*s;box(X-w/2,Y-h,w,h,'#c8c0b0');wins(X-w/2,Y-h,w,h,2.4*s,2.4*s,'#4a5a6a');g.strokeStyle='#5a6068';g.lineWidth=s*.9;g.beginPath();g.moveTo(X+w/2,Y-h*.5);g.lineTo(X+w/2+10*s,Y-h-16*s);g.stroke();return}
   if(kind==='noFarm'){/* サーモンの養殖場（作業小屋と、海にうかぶ丸いいけす） */const w=7*s,h=3.6*s;box(X-w/2,Y-h,w,h,'#2f6f8a');roof(X-w/2,w,Y-h,1.6*s,'#3a3d40');g.strokeStyle='#e8e4dc';g.lineWidth=Math.max(1.5,s*.15);for(let i=0;i<3;i++){g.beginPath();g.ellipse(X+w/2+4*s+i*6*s,Y-.2*s,2.4*s,.5*s,0,0,7);g.stroke()}return}
   const w=8*s,h=5*s;box(X-w/2,Y-h,w,h,'#d8d0c0');roof(X-w/2,w,Y-h,2*s,'#8a4a3a')}
+/* ---------- ポーランド・ロシアの中景：社会主義の時代に建てられた団地（同じ形の高い集合住宅がならぶ）と、タイガ・油田 ----------
+ EASTMID：団地を出す中景の種類と、団地の間かく（m）・建物の数のめやす（0〜1、大きいほど多い） */
+const EASTMID={pl_ind:{st:3.4,n:.55},ru_river:{st:3.4,n:.35},ru_town:{st:2.6,n:.8},ru_oil:{st:5,n:.25}};
+function drawEastMid(S,hill,mk,ppm0,NT){const ppm=ppm0*.34,tt=performance.now()/1000,wx=i=>(i-W/2)/ppm+G.cam.x*mk,base=H*.6+(G.cam.y-G.T.y0)*ppm*.02,hs=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)},t=S.midType,snow=/^ru_/.test(t);
+  if(t==='ru_taiga'||t==='ru_oil'||t==='ru_river'){/* 遠くのタイガ（とがった針葉樹の列） */g.fillStyle=NT?'#141c18':'#3e5a4c';const c0=Math.floor(wx(-40)/.9),c1=Math.ceil(wx(W+40)/.9);for(let c=c0;c<=c1;c++){const X=W/2+(c*.9-G.cam.x*mk)*ppm,h=ppm*(1.6+hs(c)*1.4);g.beginPath();g.moveTo(X-ppm*.5,base-8);g.lineTo(X,base-8-h);g.lineTo(X+ppm*.5,base-8);g.fill()}}
+  if(t==='ru_oil'){const c0=Math.floor(wx(-40)/6),c1=Math.ceil(wx(W+40)/6);for(let c=c0;c<=c1;c++){if(hs(c*5)<.5)continue;const X=W/2+(c*6-G.cam.x*mk)*ppm;g.fillStyle=NT?'#2a2e32':'#8a8e92';g.fillRect(X,base-10-ppm*4.5,ppm*.35,ppm*4.5);const fl=.8+Math.sin(tt*7+c)*.2;g.fillStyle='rgba(255,150,40,.9)';g.beginPath();g.ellipse(X+ppm*.17,base-10-ppm*4.9,ppm*.3*fl,ppm*.6*fl,0,0,7);g.fill()}}/* 遠くの油田のガスをもやす炎 */
+  const E=EASTMID[t];if(!E)return;const c0=Math.floor(wx(-60)/E.st),c1=Math.ceil(wx(W+60)/E.st);
+  for(let c=c0;c<=c1;c++){const h=hs(c);if(h>E.n)continue;const X=W/2+(c*E.st-G.cam.x*mk)*ppm,fl=5+Math.floor(hs(c+3)*5)/* 5〜9階 */,w=ppm*(2.2+hs(c+9)*1.6),hh=ppm*.32*fl,y=base-6-hh,col=NT?'#262a30':['#d8d2c4','#c8ccc8','#d4c8b0','#bcc4c8'][Math.floor(hs(c+1)*4)];
+    g.fillStyle=col;g.fillRect(X,y,w,hh);g.fillStyle=NT?'#1a1d22':'rgba(0,0,0,.12)';g.fillRect(X,y,w,2);for(let r=1;r<fl;r++)g.fillRect(X,y+r*ppm*.32,w,1);/* 階ごとの、コンクリートの板のつぎ目 */
+    for(let r=0;r<fl;r++)for(let q=X+3;q<X+w-4;q+=5){if(NT){if(hs(c*31+r*7+q)>.45)continue;g.fillStyle='rgba(255,215,130,.9)'}else g.fillStyle='rgba(50,62,76,.6)';g.fillRect(q,y+r*ppm*.32+3,2.6,3)}
+    if(snow&&!NT){g.fillStyle='rgba(250,252,255,.9)';g.fillRect(X-1,y-2,w+2,3)}}}
 /* ---------- ヨーロッパ州の手前の層（道より手前の地面。その地域の農業や地形） ---------- */
 function drawEuFg(k,yAt,s,base,tt,a){g.globalAlpha=a;const top=X=>yAt(X)+s*.6,span=(st,f)=>{const i0=Math.floor((base-W/2/s)/st)-1,i1=Math.ceil((base+W/2/s)/st)+1;for(let i=i0;i<=i1;i++){const h=Math.abs(Math.sin(i*41.3)*91.7)%1;f(W/2+(i*st-base)*s,i,h)}};
   const band=(y0,y1,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(-10,top(-10)+y0);for(let X=-10;X<=W+10;X+=8)g.lineTo(X,top(X)+y0);for(let X=W+10;X>=-10;X-=8)g.lineTo(X,top(X)+y1);g.closePath();g.fill()};
@@ -2137,6 +2300,8 @@ function drawEuFg(k,yAt,s,base,tt,a){g.globalAlpha=a;const top=X=>yAt(X)+s*.6,sp
   if(k==='frcanal'){/* ミディ運河の水面と、岸のプラタナスの並木 */band(s*1.6,s*2.6,'#6a90a0');span(8,(X)=>{const y=top(X)+s*1.4;g.fillStyle='#b8a88a';g.fillRect(X-s*.25,y-s*6,s*.5,s*6);g.fillStyle='#4f7a3a';g.beginPath();g.ellipse(X,y-s*7,s*2.4,s*2.2,0,0,7);g.fill()})}
   if(k==='esolive'){/* オリーブ畑（乾いた土に、灰色がかった緑の木がならぶ） */band(s*.4,s*3.4,'#c8aa78');span(5,(X,i,h)=>{for(const yo of [1.4,3]){const y=top(X)+s*yo,x=X+(yo>2?s*2.5:0);g.strokeStyle='#6a5a44';g.lineWidth=s*.28;g.beginPath();g.moveTo(x,y);g.lineTo(x+s*.2,y-s*1.2);g.stroke();g.fillStyle=h<.5?'#7a8a5a':'#8a9a6a';g.beginPath();g.ellipse(x+s*.2,y-s*1.8,s*1.4,s*.9,0,0,7);g.fill()}})}
   if(k==='esgreen'){/* ビニールハウスの列 */span(5,(X)=>{const y=top(X)+s*2.4;g.fillStyle='rgba(236,238,236,.95)';g.beginPath();g.moveTo(X-s*2.3,y);g.lineTo(X-s*2.3,y-s*1.6);g.quadraticCurveTo(X,y-s*3,X+s*2.3,y-s*1.6);g.lineTo(X+s*2.3,y);g.fill();g.strokeStyle='rgba(130,140,140,.5)';g.lineWidth=1;g.stroke()})}
+  if(k==='plapple'){/* りんご畑（低く仕立てた木が列にならび、赤い実がなる） */band(s*.4,s*3.2,'#6a8a3a');span(3,(X,i,h)=>{for(const yo of [1.2,2.8]){const y=top(X)+s*yo,x=X+(yo>2?s*1.5:0);g.fillStyle='#5a4a3a';g.fillRect(x-s*.1,y-s*1.8,s*.2,s*1.8);g.fillStyle=h<.5?'#4f7a34':'#5a8a3a';g.beginPath();g.ellipse(x,y-s*2,s*.9,s*1.2,0,0,7);g.fill();if(!G.snowfall){g.fillStyle='#c8302a';for(let k=0;k<5;k++){const a=k*1.3+h*6;g.beginPath();g.arc(x+Math.cos(a)*s*.55,y-s*2+Math.sin(a)*s*.7,s*.14,0,7);g.fill()}}}})}
+  if(k==='rutaiga'){/* 雪の積もったタイガ（白い幹のしらかばと、黒っぽいもみ） */band(s*.4,s*3.6,'#eef2f4');span(3.2,(X,i,h)=>{const y=top(X)+s*(1.2+h*1.4);if(h<.4){g.fillStyle='#f4f4f0';g.fillRect(X-s*.12,y-s*5.5,s*.24,s*5.5);g.fillStyle='#2a2a2a';for(let k=0;k<5;k++)g.fillRect(X-s*.12,y-s*(1+k*.9),s*.24,s*.08);g.strokeStyle='#6a5a4a';g.lineWidth=Math.max(1,s*.06);g.beginPath();for(let k=0;k<4;k++){g.moveTo(X,y-s*(3+k*.6));g.lineTo(X+(k%2?1:-1)*s*1.1,y-s*(3.8+k*.6))}g.stroke();return}const hh=s*(4+h*3);g.fillStyle='#4a3a2a';g.fillRect(X-s*.12,y-s*.6,s*.24,s*.6);for(let l=0;l<4;l++){const yy=y-s*.3-l*hh*.22,ww=s*(1.4-l*.3);g.fillStyle='#243e30';g.beginPath();g.moveTo(X-ww,yy);g.lineTo(X,yy-hh*.36);g.lineTo(X+ww,yy);g.fill();g.fillStyle='rgba(248,250,252,.9)';g.beginPath();g.moveTo(X-ww*.8,yy-hh*.04);g.lineTo(X,yy-hh*.3);g.lineTo(X+ww*.5,yy-hh*.1);g.fill()}})}
   if(k==='nopine'){/* 針葉樹（トウヒ）の林と岩 */span(4,(X,i,h)=>{if(h<.25){g.fillStyle='#8a8a84';g.beginPath();g.ellipse(X,top(X)+s*1.4,s*1.2,s*.6,0,Math.PI,0);g.fill();return}const y=top(X)+s*(1.2+h),hh=s*(3+h*2.5);g.fillStyle='#4a3a2a';g.fillRect(X-s*.12,y-s*.6,s*.24,s*.6);g.fillStyle=G.snowfall?'#3a5a4a':'#2a4a34';for(let l=0;l<3;l++){const yy=y-s*.4-l*hh*.28,ww=s*(1.3-l*.32);g.beginPath();g.moveTo(X-ww,yy);g.lineTo(X,yy-hh*.42);g.lineTo(X+ww,yy);g.fill()}if(G.snowfall){g.fillStyle='rgba(250,252,255,.85)';g.beginPath();g.moveTo(X-s*.35,y-hh*.75);g.lineTo(X,y-hh*.95);g.lineTo(X+s*.35,y-hh*.75);g.fill()}})}
   g.globalAlpha=1}
 function drawAsFg(k,yAt,s,base,tt,a){g.globalAlpha=a;const top=X=>yAt(X)+s*.6,span=(st,f)=>{const i0=Math.floor((base-W/2/s)/st)-1,i1=Math.ceil((base+W/2/s)/st)+1;for(let i=i0;i<=i1;i++){const h=Math.abs(Math.sin(i*41.3)*91.7)%1;f(W/2+(i*st-base)*s,i,h)}};
@@ -2201,6 +2366,7 @@ function draw(){const s=DPR;g.setTransform(s,0,0,s,0,0);let S=G?bgAt(G.cam.x):ST
   if(['port','terrace','forest'].includes(S.midType))drawJpMid(S,hill,mk,ppm,NT);
   if(S.midType&&S.midType.startsWith('cn_'))drawCnMid(S,hill,mk,ppm,NT);
   if(S.midType&&/^(in|my|np)_/.test(S.midType))drawAsMid(S,hill,mk,ppm,NT);
+  if(S.midType&&/^(pl|ru)_/.test(S.midType))drawEastMid(S,hill,mk,ppm,NT);
   if(cliffy){/* 崖の岩はだ：地層のすじ */g.strokeStyle='rgba(40,30,20,.18)';g.lineWidth=2;for(let k=1;k<6;k++){g.beginPath();for(let i=0;i<=W;i+=12){const wx=(i-W/2)/ppm+G.cam.x*mk,y=hill(wx)+k*26+Math.sin(wx*.09+k)*5;i?g.lineTo(i,y):g.moveTo(i,y)}g.stroke()}}
   {const step=9,a0=Math.floor((G.cam.x*mk-W/2/ppm)/step)-1,a1=a0+Math.ceil(W/ppm/step)+3;g.globalAlpha=.85;for(let k=a0;k<=a1;k++){const wx=k*step+hash(k+7)*step,sx=W/2+(wx-G.cam.x*mk)*ppm;
     if(S.midType==='poles'&&k%4===0){/* 舗装路にそった電柱 */g.strokeStyle='#5b4a3a';g.lineWidth=2;g.beginPath();g.moveTo(sx,hill(wx)+6);g.lineTo(sx,hill(wx)-ppm*2.6);g.moveTo(sx-ppm*.5,hill(wx)-ppm*2.4);g.lineTo(sx+ppm*.5,hill(wx)-ppm*2.4);g.stroke()}
@@ -2276,7 +2442,7 @@ function draw(){const s=DPR;g.setTransform(s,0,0,s,0,0);let S=G?bgAt(G.cam.x):ST
         if(IMG.fg_shade&&STAGE.id==='as-india'){/* アッサムの茶園の日よけの木（3本で1枚）。st＝間かく m、th＝高さ m */const im=IMG.fg_shade,sw=im.width/3,st=12,th=6.5;for(let i=Math.floor((base-W/2/s)/st)-1;i<=Math.ceil((base+W/2/s)/st)+1;i++){const h=Math.abs(Math.sin(i*17.9)*53.1)%1;if(h<.15)continue;const X=W/2+(i*st+h*5-base)*s,w=th*s*sw/im.height;g.globalAlpha=teaA;g.drawImage(im,((i%3)+3)%3*sw,0,sw,im.height,X-w/2,yAt(X)+s*row[0]-th*s,w,th*s);g.globalAlpha=1}}
          who(0,.45);drawTeaRow(-s*3,W+s*3,X=>yAt(X)+s*row[0],s,-(base*ppm)%(s*1.3*5),teaA,false);who(1,2.2);drawTeaRow(-s*3,W+s*3,X=>yAt(X)+s*row[1],s,-(base*ppm)%(s*1.3*5)-s*.65,teaA,false)}
       if(li===0){const s=ppm*L.f,base=G.cam.x*L.f,wOf=key=>((GROUNDC[gk1]||{})[key]?(gk1===gk2?1:1-gt):0)+((GROUNDC[gk2]||{})[key]&&gk2!==gk1?gt:0);/* 日本の景色の手前の層 */
-        const ma=wOf('mikan'),fa=wOf('forest'),pa=wOf('port');if(pa>0)drawPortFg(yAt,s,base,tt,pa);for(const k of ['cnfarm','cncity','cnind','cnport']){const w=wOf(k);if(w>0)drawCnFg(k,yAt,s,base,tt,w)}for(const k of ['sandbar','jungle','kampung','palm','ffbpile','npterr','npgorge','nphigh']){const w=wOf(k);if(w>0)drawAsFg(k,yAt,s,base,tt,w)}for(const k of ['eufield','frwheat','frsun','frcanal','esolive','esgreen','nopine']){const w=wOf(k);if(w>0)drawEuFg(k,yAt,s,base,tt,w)}if(ma>0)drawMikanFg(yAt,s,base,tt,ma);if(fa>0)drawForestFg(yAt,s,base,tt,fa)}
+        const ma=wOf('mikan'),fa=wOf('forest'),pa=wOf('port');if(pa>0)drawPortFg(yAt,s,base,tt,pa);for(const k of ['cnfarm','cncity','cnind','cnport']){const w=wOf(k);if(w>0)drawCnFg(k,yAt,s,base,tt,w)}for(const k of ['sandbar','jungle','kampung','palm','ffbpile','npterr','npgorge','nphigh']){const w=wOf(k);if(w>0)drawAsFg(k,yAt,s,base,tt,w)}for(const k of ['eufield','frwheat','frsun','frcanal','esolive','esgreen','nopine','plapple','rutaiga']){const w=wOf(k);if(w>0)drawEuFg(k,yAt,s,base,tt,w)}if(ma>0)drawMikanFg(yAt,s,base,tt,ma);if(fa>0)drawForestFg(yAt,s,base,tt,fa)}
       if(li===1&&teaA>0){const s=ppm,off=-(G.cam.x*ppm)%(s*2.4);drawTeaRow(-s*3,W+s*3,X=>yAt(X)+s*.7,s,off+s*1.2,teaA,true)}})
     if(fgYs){/* 手前の地面の下のほうを少し暗くする（地面の部分だけ。車には かけない） */g.save();g.beginPath();g.moveTo(-8,H+10);for(let j=0;j<fgYs.length;j++)g.lineTo(-8+j*8,fgYs[j]);g.lineTo(W+16,H+10);g.closePath();g.clip();g.fillStyle=fgDark();g.fillRect(0,H*.45,W,H*.55);g.restore()}}}
   /* 石 */

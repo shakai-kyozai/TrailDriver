@@ -32,3 +32,7 @@
  const wz=G.T.gim&&G.T.gim.find(q=>q.type==='works'&&b1>q.x0-3&&b0<q.x1+1);if(wz){window.__ovr=true;keys.ArrowLeft=false;keys.ArrowRight=true;if(b1<wz.x1)laneTo(1);else laneTo(0);return}
  if(PICK.job.pack==='container'&&!G.unloaded&&b1>G.T.len-30){window.__ovr=true;const o=G.craneOff||0;keys.ArrowRight=o>.25;keys.ArrowLeft=o<-.25||(o<1&&vx>1);return}
 },60)})();
+
+/* トンネルの迂回路：背の高い車は、入口の区間で奥の迂回路へ入る */
+setInterval(()=>{if(typeof G!=="undefined"&&G&&G.car&&mode==="drive"&&typeof byZone==="function"&&byZone()&&G.lane===0)laneUp()},200);
+const __laneTo=laneTo;laneTo=k=>{if(G&&G.lane===-1)return;__laneTo(k)};/* 迂回路にいるあいだは、追いこしのレーン変更をしない */
