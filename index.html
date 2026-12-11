@@ -879,7 +879,7 @@ const ROAD={step:1,amp:{asphalt:.03,gravel:.08,dirt:.12,rock:.16,rough:.22},jag:
 /* 道の2本のレーン（真上から見て、左＝奥のレーン、右＝手前のレーン）。ケニアは左側通行なので、ふだんは奥のレーンを走り、追いこすときは手前（向かってくる車のレーン）に出る
    change＝レーンを移るのにかかる秒数、look＝前の道の小窓に見える先の長さ（m）、crash＝この速さ（km/時）をこえて車にぶつかると事故で燃える、
    hit＝車・岩・倒木にぶつかったときの車体のいたみ、every＝何 m 走るごとに物が出てくるか（だいたい）、oncoming＝向かってくる車が出てくる間かく（秒、だいたい）、window＝前の道の小窓を出すか */
-const LANE={change:.55,look:70,crash:30,hit:.2,every:55,oncoming:20,window:true};
+const LANE={change:.55,look:70,crash:30,hit:.2,every:55,oncoming:20,window:true,gap:1.5};/* gap：同じ向きに進む車や人が、前の車の後ろであける長さ（m） */
 /* レーンに出てくる物。景色（中景の種類）ごとに、出てくる物（t）と出やすさ（w）を書く */
 const LANEOBJ={
   savanna:[{t:'matatu',w:3},{t:'lorry',w:2},{t:'tanker',w:2},{t:'cattle',w:3},{t:'goat',w:2},{t:'rockfall',w:1},{t:'hole',w:2}],
@@ -1267,7 +1267,7 @@ function laneStep(dt,vx){const C=G.car,ch=C.ch,px=ch.position.x/M;
   G.onT-=dt;if(G.onT<=0&&!G.calm){G.onT=LANE.oncoming*(STAGE.traffic||1)*(.6+Math.random()*.8);laneSpawn(STAGE.oncoming||'oncoming',px+LANE.look+25,1)}
   const [b0,b1]=carEnds(),my=laneOf(G.lz);
   for(const o of G.lo){const L=LTYPE[o.t];
-    if(o.v&&!gimLaneHold(o)){const nx=o.x+o.v*dt;if(Math.abs(o.x-px)>40&&!laneOK(nx-o.len/2,nx+o.len/2))o.gone=1;else o.x=nx}/* 自分の車の近くでは止まらずに通りすぎる */
+    if(o.v&&!gimLaneHold(o)){let nx=o.x+o.v*dt;if(o.v>0&&LTYPE[o.t].h>0){/* 前に止まっている車（自分の車やほかの車・人）があれば、その後ろで止まる（追突しない）。LANE.gap＝前とあける長さ（m） */const ol=laneOf(o.lz);let lim=Infinity;if(ol===my&&!G.crash&&o.x<px)lim=b0-LANE.gap;for(const q of G.lo)if(q!==o&&laneOf(q.lz)===ol&&q.x>o.x&&LTYPE[q.t].h>0&&q.t!=='hole')lim=Math.min(lim,q.x-q.len/2-LANE.gap);if(nx+o.len/2>lim)nx=Math.max(o.x,lim-o.len/2)}if(Math.abs(o.x-px)>40&&!laneOK(nx-o.len/2,nx+o.len/2))o.gone=1;else o.x=nx}/* 自分の車の近くでは止まらずに通りすぎる */
     if(L.cross){o.crossT-=dt;if(o.crossT<=0){o.crossT=8+Math.random()*10;if(Math.random()<.5)o.lane=1-o.lane}o.lz+=Math.sign(o.lane-o.lz)*Math.min(Math.abs(o.lane-o.lz),dt*.25)}
     if(o.x<px-45||o.x>px+220){o.gone=1;continue}
     if(L.car&&o.v&&Math.abs(o.x-px)<45&&G.fx.length<(TOUCH?110:180)&&Math.random()<dt*3){/* 排気ガス（車の後ろの下から） */const d=o.dir||1,ex=o.x-d*o.len/2,ey=heightAt(G.T,ex).y+.45;G.fx.push({k:'smoke',x:ex,y:ey,vx:-d*(.6+Math.random())+o.v*.4,vy:.3+Math.random()*.5,t:1.6+Math.random(),T:2.6,r:.14+Math.random()*.14,c:70+Math.random()*50,s:Math.random(),a:Math.random()*6,va:(Math.random()-.5),up:.5,gr:.6})}
